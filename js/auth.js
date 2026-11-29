@@ -21,6 +21,16 @@ function notify(message, type) {
     }
 }
 
+/** Цель Метрики для воронки входа: только после согласия на аналитику */
+function trackGoal(name) {
+    try {
+        const api = window.PsyAnalytics;
+        if (!api || typeof api.hasConsent !== 'function' || !api.hasConsent()) return;
+        if (typeof ym !== 'function') return;
+        ym(api.counterId || 112398882, 'reachGoal', name);
+    } catch (e) { /* аналитика не должна ломать интерфейс */ }
+}
+
 /** Инлайн-ошибка под чекбоксом согласия: видно, что именно не отмечено */
 function setConsentError(text) {
     const box = document.getElementById('consent-error');
@@ -46,6 +56,7 @@ function openAuthModal() {
     if (!authModal) return;
     _authModalRestoreFocus = document.activeElement;
     authModal.style.display = 'flex';
+    trackGoal('id_modal_open');
     const closeBtn = document.getElementById('btn-close-auth');
     if (closeBtn) closeBtn.focus();
     _setupAuthModalKeydown();
@@ -228,6 +239,7 @@ async function proceedResearchAuth() {
 
             if (isSaved) {
                 localStorage.setItem('research_user_key', targetKey);
+                trackGoal('id_create');
                 updateAuthInterface(targetKey);
                 closeAuthModal(false);
             } else {
@@ -278,6 +290,7 @@ async function proceedResearchAuth() {
 
                 if (data) {
                     localStorage.setItem('research_user_key', data.user_key);
+                    trackGoal('id_login');
                     updateAuthInterface(data.user_key);
                     closeAuthModal(false);
                 } else {

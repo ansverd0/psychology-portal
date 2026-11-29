@@ -136,9 +136,12 @@
 
             <h2>11. Управление согласием</h2>
             <p>
-                Отозвать согласие на аналитику можно кнопкой ниже. Это удалит только отметку согласия и остановит
-                загрузку Метрики; учебные данные и ключ останутся, пока вы не удалите их отдельно.
+                Аналитика включается только по вашему решению, и решение можно изменить в любой момент.
+                Отзыв удаляет только отметку согласия и останавливает загрузку Метрики; учебные данные
+                и ключ останутся, пока вы не удалите их отдельно.
             </p>
+            <p>Сейчас аналитика: <strong id="consent-state">выключена</strong>.</p>
+            <button id="grant-consent" type="button">Разрешить аналитику</button>
             <button id="revoke-consent" type="button">Отозвать согласие на аналитику</button>
         </article>
 
@@ -195,6 +198,22 @@
 
     <script src="js/ui-notify.js"></script>
     <script>
+        const consentState = document.getElementById('consent-state');
+        let currentConsent = null;
+        try { currentConsent = localStorage.getItem('analytics_consent'); } catch (e) { /* приватный режим */ }
+        if (consentState) consentState.textContent = currentConsent === 'granted' ? 'включена' : 'выключена';
+
+        // Вернуть согласие можно и после отказа: раньше такой кнопки не было
+        document.getElementById('grant-consent').addEventListener('click', function () {
+            try { localStorage.setItem('analytics_consent', 'granted'); } catch (e) { /* ignore */ }
+            if (typeof window.showToast === 'function') {
+                window.showToast('Аналитика включена. Перезагружаем страницу…', { type: 'success', timeout: 1500 });
+                setTimeout(function () { location.reload(); }, 1300);
+            } else {
+                location.reload();
+            }
+        });
+
         document.getElementById('revoke-consent').addEventListener('click', function () {
             try { localStorage.removeItem('analytics_consent'); } catch (e) { /* ignore */ }
 
