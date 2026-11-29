@@ -12,7 +12,7 @@ export const DEFAULTS = {
   segmentCapMs: 30 * 60 * 1000,
   depthSec: 60,
   studyPages: ['tickets', 'sections', 'tests', 'cards', 'practice'],
-  windowFrom: '2026-11-17',
+  windowFrom: '2026-12-01',
   windowEnd: '2027-01-29',
 };
 

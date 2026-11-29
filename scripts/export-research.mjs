@@ -38,7 +38,7 @@ const AS_JSON = args.includes('--json');
 const OUT_ARG = argValue('--out', null);
 
 if (!isDate(FROM) || !isDate(WINDOW_END)) {
-  console.error('Даты должны быть в формате ГГГГ-ММ-ДД: --from 2026-11-17 --window-end 2027-01-29');
+  console.error('Даты должны быть в формате ГГГГ-ММ-ДД: --from 2026-12-01 --window-end 2027-01-29');
   process.exit(1);
 }
 
