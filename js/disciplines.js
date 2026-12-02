@@ -44,6 +44,13 @@ window.PSY_DISCIPLINES = {
         "course": 2,
         "order": 60
     },
+    "social-pedagogy": {
+        "title": "Социальная педагогика",
+        "short": "Соцпедагогика",
+        "icon": "🏫",
+        "course": 2,
+        "order": 65
+    },
     "pedagogical-psych": {
         "title": "Педагогическая психология",
         "short": "Педагогическая",
@@ -93,6 +100,27 @@ window.PSY_DISCIPLINES = {
         "course": 3,
         "order": 130
     },
+    "clinical-psych": {
+        "title": "Клиническая психология",
+        "short": "Клиническая психология",
+        "icon": "🏥",
+        "course": 3,
+        "order": 132
+    },
+    "psychiatry": {
+        "title": "Психиатрия",
+        "short": "Психиатрия",
+        "icon": "💊",
+        "course": 3,
+        "order": 134
+    },
+    "psychodiagnostics-practice": {
+        "title": "Психодиагностика с практикумом",
+        "short": "Психодиагностика (практикум)",
+        "icon": "🧪",
+        "course": 3,
+        "order": 136
+    },
     "special-psych": {
         "title": "Специальная психология",
         "short": "Специальная",
@@ -141,6 +169,20 @@ window.PSY_DISCIPLINES = {
         "icon": "⚖️",
         "course": 4,
         "order": 180
+    },
+    "correction-development": {
+        "title": "Коррекционно-развивающая работа в образовательной организации",
+        "short": "КРР",
+        "icon": "🧰",
+        "course": 4,
+        "order": 182
+    },
+    "social-psych-training": {
+        "title": "Основные направления социально-психологического тренинга",
+        "short": "СПТ",
+        "icon": "🗣",
+        "course": 4,
+        "order": 184
     },
     "counseling-psych": {
         "title": "Психологическое консультирование",
@@ -210,7 +252,12 @@ window.PSY_ALIASES = {
     "org": "org-psych",
     "safety": "safety-psych",
     "health": "health-psych",
-    "crisis": "crisis-psych"
+    "crisis": "crisis-psych",
+    "krr": "correction-development",
+    "spt": "social-psych-training",
+    "soc-ped": "social-pedagogy",
+    "clinical": "clinical-psych",
+    "pd-practice": "psychodiagnostics-practice"
 };
 
 window.psyDiscipline = function (id) {
