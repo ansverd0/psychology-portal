@@ -1,0 +1,187 @@
+[
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Клиническая психология детей и подростков",
+    "definition": "Область клинической психологии, изучающая развитие ребёнка в норме и при нарушениях, методы диагностики и помощи."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Дизонтогенез",
+    "definition": "Нарушение хода психического развития."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Недоразвитие",
+    "definition": "Тип дизонтогенеза с тотальным отставанием функций, характерный для умственной отсталости."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Задержанное развитие",
+    "definition": "Замедление темпа формирования функций с возможностью компенсации."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Повреждённое развитие",
+    "definition": "Нарушение после периода нормального развития из-за травмы или болезни."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Дефицитарное развитие",
+    "definition": "Тип дизонтогенеза при нарушении анализаторов или опорно-двигательного аппарата."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Искажённое развитие",
+    "definition": "Неравномерное развитие с сочетанием недоразвития и повреждения, типичное для РАС."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Дисгармоническое развитие",
+    "definition": "Неравномерность эмоционально-волевой сферы при сохранном интеллекте."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Сензитивный период",
+    "definition": "Период повышенной чувствительности психики к формированию определённой функции."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Зона ближайшего развития",
+    "definition": "То, что ребёнок может сделать с помощью взрослого и скоро сможет сам."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Ведущая деятельность",
+    "definition": "Деятельность, определяющая развитие в данном возрасте."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Кризис возрастной",
+    "definition": "Перестройка отношений ребёнка и среды на стыке возрастных периодов."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "РАС",
+    "definition": "Расстройства аутистического спектра: трудности социального взаимодействия и стереотипии."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "СДВГ",
+    "definition": "Синдром дефицита внимания с гиперактивностью."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "ЗПР",
+    "definition": "Задержка психического развития: замедление темпа развития с возможностью компенсации."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Умственная отсталость",
+    "definition": "Стойкое недоразвитие познавательной деятельности при органическом поражении мозга."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Дислалия",
+    "definition": "Нарушение звукопроизношения при сохранном слухе и интеллекте."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Дизартрия",
+    "definition": "Нарушение произношения из-за поражения двигательных механизмов речи."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Алалия",
+    "definition": "Системное недоразвитие речи при сохранном слухе и интеллекте."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Заикание",
+    "definition": "Нарушение плавности речи с запинками."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Дислексия",
+    "definition": "Стойкое нарушение чтения."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Дисграфия",
+    "definition": "Стойкое нарушение письма."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Школьная тревожность",
+    "definition": "Устойчивая тревога, связанная с учебной ситуацией."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Детская депрессия",
+    "definition": "Стойкое снижение настроения с раздражительностью, изоляцией и соматическими жалобами."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Оппозиционное расстройство",
+    "definition": "Споры, отказ от требований и раздражительность без тяжёлого нарушения прав других."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Кондуктивное расстройство",
+    "definition": "Устойчивое нарушение прав других: агрессия, воровство, побеги."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Нервная анорексия",
+    "definition": "Ограничение еды, страх веса и искажённый образ тела."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Нервная булимия",
+    "definition": "Приступы переедания с компенсацией."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Самоповреждение",
+    "definition": "Нанесение вреда себе без намерения умереть, часто для снижения напряжения."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Суицидальное поведение",
+    "definition": "Мысли, намерения и попытки лишить себя жизни."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Психосоматическое расстройство",
+    "definition": "Телесные симптомы, связанные с психологическим напряжением."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "ПТСР",
+    "definition": "Посттравматическое стрессовое расстройство с вторжением, избеганием и гипервозбудимостью."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "ПМПК",
+    "definition": "Психолого-медико-педагогическая комиссия, определяющая условия обучения."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Игротерапия",
+    "definition": "Метод помощи через игру, в которой ребёнок выражает чувства и осваивает поведение."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Семейная терапия",
+    "definition": "Работа с отношениями в семье, влияющими на состояние ребёнка."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Раннее вмешательство",
+    "definition": "Помощь при первых признаках трудностей развития."
+  },
+  {
+    "discipline_id": "clinical-child-psych",
+    "term": "Профилактика",
+    "definition": "Предупреждение нарушений и их последствий."
+  }
+]
