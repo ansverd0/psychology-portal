@@ -1,0 +1,202 @@
+[
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Психофизиология",
+    "definition": "Наука о физиологических механизмах психических процессов и состояний."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Нейрон",
+    "definition": "Клетка нервной системы, принимающая и передающая сигналы."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Дендрит",
+    "definition": "Отросток нейрона, принимающий сигналы."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Аксон",
+    "definition": "Отросток нейрона, передающий сигнал."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Миелин",
+    "definition": "Оболочка аксона, ускоряющая проведение импульса."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Мембранный потенциал",
+    "definition": "Разность зарядов на мембране клетки."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Потенциал действия",
+    "definition": "Электрический импульс при возбуждении клетки."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Рефрактерность",
+    "definition": "Невозбудимость клетки после потенциала действия."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Синапс",
+    "definition": "Контакт между нейронами для передачи сигнала."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Медиатор",
+    "definition": "Химический посредник передачи в синапсе."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "ГАМК",
+    "definition": "Основной тормозной медиатор ЦНС."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Рефлекс",
+    "definition": "Ответ организма на раздражитель при участии ЦНС."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Рефлекторная дуга",
+    "definition": "Путь от рецептора через ЦНС к органу."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "ЭЭГ",
+    "definition": "Запись суммарной электрической активности мозга."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Альфа-ритм",
+    "definition": "Ритм 8–12 Гц при спокойном бодрствовании с закрытыми глазами."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Дельта-ритм",
+    "definition": "Ритм 1–4 Гц, характерный для глубокого сна."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Вызванные потенциалы",
+    "definition": "Ответ мозга на стимул."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "REM-сон",
+    "definition": "Быстрый сон с движениями глаз и сновидениями."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Ориентировочный рефлекс",
+    "definition": "Реакция на новизну."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Гиппокамп",
+    "definition": "Структура, важная для запоминания нового."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Консолидация",
+    "definition": "Закрепление следа памяти."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Нейропластичность",
+    "definition": "Способность мозга перестраивать связи."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Амигдала",
+    "definition": "Структура, связанная со страхом и оценкой угрозы."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Кортизол",
+    "definition": "Гормон стресса."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Дофамин",
+    "definition": "Медиатор мотивации и подкрепления."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Гомеостаз",
+    "definition": "Постоянство внутренней среды организма."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Колбочки",
+    "definition": "Фоторецепторы цветового зрения."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Палочки",
+    "definition": "Фоторецепторы сумеречного зрения."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Улитка",
+    "definition": "Орган слуха во внутреннем ухе."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Адаптация",
+    "definition": "Снижение чувствительности при длительном стимуле."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Мозжечок",
+    "definition": "Структура, обеспечивающая координацию движений."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Базальные ганглии",
+    "definition": "Структуры, участвующие в выборе и автоматизации движений."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Апраксия",
+    "definition": "Нарушение организации действия при сохранной силе."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Стресс",
+    "definition": "Неспецифическая реакция организма на требование среды."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Утомление",
+    "definition": "Временное снижение работоспособности."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Переутомление",
+    "definition": "Накопленное истощение, не проходящее после отдыха."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "Темперамент",
+    "definition": "Устойчивые динамические особенности психики."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "фМРТ",
+    "definition": "Метод оценки активности мозга через кровоток."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "КГР",
+    "definition": "Кожно-гальваническая реакция, показатель активации."
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "term": "ЭМГ",
+    "definition": "Запись электрической активности мышц."
+  }
+]

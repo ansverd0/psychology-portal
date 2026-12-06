@@ -1,0 +1,242 @@
+[
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что изучает психофизиология?",
+    "options": [
+      "Физиологические механизмы психических процессов",
+      "Строение общества",
+      "Методы обучения",
+      "Правовые нормы"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Какая структура нейрона принимает сигналы?",
+    "options": [
+      "Дендриты",
+      "Аксон",
+      "Миелин",
+      "Синапс"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что такое потенциал действия?",
+    "options": [
+      "Кратковременное изменение мембранного потенциала при возбуждении",
+      "Постоянный заряд мембраны",
+      "Химический медиатор",
+      "Торможение нейрона"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Какой медиатор является основным тормозным в ЦНС?",
+    "options": [
+      "ГАМК",
+      "Дофамин",
+      "Глутамат",
+      "Ацетилхолин"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что такое рефлекторная дуга?",
+    "options": [
+      "Путь от рецептора через ЦНС к органу",
+      "Синапс между нейронами",
+      "Ритм ЭЭГ",
+      "Гормон стресса"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Какой ритм ЭЭГ соответствует спокойному бодрствованию с закрытыми глазами?",
+    "options": [
+      "Альфа",
+      "Бета",
+      "Дельта",
+      "Гамма"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что характерно для REM-сна?",
+    "options": [
+      "Быстрые движения глаз и сновидения",
+      "Полное отсутствие активности мозга",
+      "Глубокий медленноволновый сон",
+      "Отсутствие сновидений"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что такое ориентировочный рефлекс?",
+    "options": [
+      "Реакция на новизну",
+      "Реакция на боль",
+      "Пищевой рефлекс",
+      "Условный рефлекс"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Какая структура важна для запоминания нового?",
+    "options": [
+      "Гиппокамп",
+      "Мозжечок",
+      "Зрительный нерв",
+      "Спинной мозг"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что такое консолидация памяти?",
+    "options": [
+      "Закрепление следа памяти",
+      "Забывание",
+      "Восприятие",
+      "Возбуждение"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Какая структура связана со страхом?",
+    "options": [
+      "Амигдала",
+      "Мозжечок",
+      "Гиппокамп",
+      "Таламус"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что такое гомеостаз?",
+    "options": [
+      "Постоянство внутренней среды",
+      "Рост организма",
+      "Стресс",
+      "Сон"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Какие рецепторы отвечают за цветовое зрение?",
+    "options": [
+      "Колбочки",
+      "Палочки",
+      "Волосковые клетки",
+      "Тельца Пачини"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Где находятся рецепторы слуха?",
+    "options": [
+      "В улитке",
+      "В сетчатке",
+      "В коже",
+      "В мышцах"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что такое адаптация сенсорной системы?",
+    "options": [
+      "Снижение чувствительности при длительном стимуле",
+      "Повышение чувствительности",
+      "Полная потеря ощущений",
+      "Восприятие без объекта"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Какая структура обеспечивает координацию движений?",
+    "options": [
+      "Мозжечок",
+      "Гиппокамп",
+      "Амигдала",
+      "Зрительная кора"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Кто описал стадии стресса?",
+    "options": [
+      "Г. Селье",
+      "И.П. Павлов",
+      "Л.С. Выготский",
+      "З. Фрейд"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что такое утомление?",
+    "options": [
+      "Временное снижение работоспособности",
+      "Стойкое истощение",
+      "Восстановление",
+      "Сон"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что относится к методам психофизиологии?",
+    "options": [
+      "ЭЭГ, фМРТ, КГР",
+      "Только беседа",
+      "Только тесты",
+      "Только наблюдение"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychophysiology",
+    "question": "Что показывает КГР?",
+    "options": [
+      "Вегетативную активацию",
+      "Структуру мозга",
+      "Ритм сердца",
+      "Мышечную силу"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  }
+]
