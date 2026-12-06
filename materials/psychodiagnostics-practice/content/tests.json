@@ -1,0 +1,242 @@
+[
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что изучает психодиагностика?",
+    "options": [
+      "Методы выявления и измерения индивидуально-психологических особенностей",
+      "Строение мозга",
+      "Методы обучения",
+      "Социальные нормы"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Кто ввёл термин «тест»?",
+    "options": [
+      "Дж. Кеттелл",
+      "З. Фрейд",
+      "Ж. Пиаже",
+      "К. Роджерс"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что такое валидность методики?",
+    "options": [
+      "Способность измерять то, что заявлено",
+      "Устойчивость результатов",
+      "Наличие норм",
+      "Скорость проведения"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что такое надёжность методики?",
+    "options": [
+      "Устойчивость результатов при повторном применении",
+      "Соответствие цели",
+      "Наличие ключей",
+      "Простота интерпретации"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Кто создал первую шкалу интеллекта?",
+    "options": [
+      "А. Бине и Т. Симон",
+      "Д. Векслер",
+      "Г. Роршах",
+      "Дж. Морено"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что измеряют тесты достижений?",
+    "options": [
+      "Освоенные знания и умения",
+      "Врождённые способности",
+      "Черты личности",
+      "Интересы"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что такое социальная желательность?",
+    "options": [
+      "Стремление выглядеть лучше, искажающее ответы",
+      "Точность самоотчёта",
+      "Вид проекции",
+      "Метод обработки"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что лежит в основе проективных методик?",
+    "options": [
+      "Проекция внутренних содержаний на стимул",
+      "Правильный ответ",
+      "Самоотчёт",
+      "Наблюдение"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что такое пиктограмма?",
+    "options": [
+      "Метод опосредованного запоминания",
+      "Тест интеллекта",
+      "Опросник личности",
+      "Социометрическая проба"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что показывает профиль IQ?",
+    "options": [
+      "Сильные и слабые стороны выполнения заданий",
+      "Только общий уровень",
+      "Тип темперамента",
+      "Социальный статус"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что такое зона ближайшего развития?",
+    "options": [
+      "То, что ребёнок может сделать с помощью взрослого",
+      "То, что он делает сам",
+      "Его IQ",
+      "Уровень тревожности"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что измеряет социометрия?",
+    "options": [
+      "Межличностные предпочтения и структуру группы",
+      "Интеллект",
+      "Память",
+      "Темперамент"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что важно при интерпретации рисунка семьи?",
+    "options": [
+      "Осторожность и проверка гипотезы другими методами",
+      "Прямой диагноз",
+      "Игнорирование контекста",
+      "Публичное обсуждение"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Чем профориентация отличается от профотбора?",
+    "options": [
+      "Помогает выбрать, а отбор оценивает соответствие требованиям",
+      "Ничем",
+      "Отбор помогает выбрать",
+      "Ориентация — это лечение"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что делает клинический психолог?",
+    "options": [
+      "Описывает структуру нарушений и ресурсы, не ставя диагноз",
+      "Назначает лекарства",
+      "Проводит операции",
+      "Определяет недееспособность"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "С чего начинается обследование?",
+    "options": [
+      "С запроса и гипотезы",
+      "С тестов",
+      "С заключения",
+      "С наказания"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что должно быть в заключении?",
+    "options": [
+      "Данные, механизм, ресурсы и рекомендации",
+      "Только баллы",
+      "Только диагноз",
+      "Только жалобы"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что требует этика психодиагноста?",
+    "options": [
+      "Согласие, конфиденциальность и компетентность",
+      "Скрытую диагностику",
+      "Публикацию данных",
+      "Давление на человека"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "В чём ограничение компьютерной диагностики?",
+    "options": [
+      "Автоматический отчёт не заменяет профессиональный анализ",
+      "Она всегда точнее",
+      "Она не требует данных",
+      "Она не хранит информацию"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "question": "Что главное в комплексном обследовании?",
+    "options": [
+      "Логика, этика и помощь человеку",
+      "Количество методик",
+      "Скорость",
+      "Единый тест"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  }
+]

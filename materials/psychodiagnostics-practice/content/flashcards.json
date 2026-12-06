@@ -1,0 +1,202 @@
+[
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Психодиагностика",
+    "definition": "Область психологии, разрабатывающая методы выявления и измерения индивидуально-психологических особенностей."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Психологический диагноз",
+    "definition": "Описание психических особенностей и механизмов трудностей, а не медицинский диагноз."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Валидность",
+    "definition": "Способность методики измерять именно то, что заявлено."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Надёжность",
+    "definition": "Устойчивость результатов при повторном применении и внутренняя согласованность."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Стандартизация",
+    "definition": "Единая процедура проведения и обработки методики."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Нормы",
+    "definition": "Распределение показателей в репрезентативной выборке."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Тест",
+    "definition": "Стандартизированное задание с правильным ответом и нормой."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Опросник",
+    "definition": "Методика самоотчёта о поведении, чувствах и установках."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Проективная методика",
+    "definition": "Методика с неопределённым стимулом, выявляющая переживания через проекцию."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "IQ",
+    "definition": "Стандартный показатель выполнения теста интеллекта."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Тест достижений",
+    "definition": "Методика оценки освоенных знаний и умений."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Обучаемость",
+    "definition": "Способность усваивать новый материал с помощью взрослого."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Зона ближайшего развития",
+    "definition": "То, что ребёнок может сделать с помощью и скоро сделает сам."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Социометрия",
+    "definition": "Метод изучения межличностных предпочтений и структуры группы."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Социограмма",
+    "definition": "Схема выборов и взаимосвязей в группе."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Изолированный",
+    "definition": "Участник группы, не получивший выборов."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Генограмма",
+    "definition": "Схема истории семьи трёх поколений."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Патопсихология",
+    "definition": "Область клинической психологии, изучающая нарушения психики."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Нейропсихология",
+    "definition": "Область, изучающая связь психических функций с мозгом."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Патопсихологический эксперимент",
+    "definition": "Исследование способа выполнения заданий, а не только результата."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Заключение",
+    "definition": "Документ с описанием данных, механизма, ресурсов и рекомендаций."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Обратная связь",
+    "definition": "Обсуждение результатов с человеком в понятной и щадящей форме."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Информированное согласие",
+    "definition": "Добровольное согласие после объяснения цели, методов и рисков."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Конфиденциальность",
+    "definition": "Защита данных обследуемого от разглашения."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Компетентность",
+    "definition": "Работа только с теми методиками, которые специалист знает и умеет интерпретировать."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Супервизия",
+    "definition": "Профессиональная поддержка и разбор сложных случаев."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Скрининг",
+    "definition": "Краткое обследование для выявления группы риска."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Компьютерная психодиагностика",
+    "definition": "Применение программ для предъявления, обработки и интерпретации методик."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Профориентация",
+    "definition": "Помощь в выборе профессии на основе интересов и способностей."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Профотбор",
+    "definition": "Оценка соответствия человека требованиям профессии."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Самооценка",
+    "definition": "Оценка человеком себя и своих возможностей."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Тревожность",
+    "definition": "Склонность переживать тревогу в значимых ситуациях."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Мотивация учения",
+    "definition": "Система мотивов, побуждающих учиться."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "ПМПК",
+    "definition": "Комиссия, определяющая образовательные условия ребёнка."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Психометрика",
+    "definition": "Область, разрабатывающая требования к измерению психических свойств."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Репрезентативность",
+    "definition": "Соответствие выборки стандартизации популяции."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Социальная желательность",
+    "definition": "Стремление выглядеть лучше, искажающее самоотчёт."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Проекция",
+    "definition": "Перенос внутренних содержаний на внешний стимул."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Наблюдение",
+    "definition": "Фиксация поведения в естественных или созданных условиях."
+  },
+  {
+    "discipline_id": "psychodiagnostics-practice",
+    "term": "Интервью",
+    "definition": "Целенаправленная беседа по заранее определённой схеме."
+  }
+]
