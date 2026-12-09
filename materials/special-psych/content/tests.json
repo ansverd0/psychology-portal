@@ -1,0 +1,242 @@
+[
+  {
+    "discipline_id": "special-psych",
+    "question": "Что изучает специальная психология?",
+    "options": [
+      "Психическое развитие людей с нарушениями",
+      "Строение общества",
+      "Экономику",
+      "Право"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Кто заложил основы специальной психологии?",
+    "options": [
+      "Л.С. Выготский",
+      "З. Фрейд",
+      "Ж. Пиаже",
+      "Б. Скиннер"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое первичный дефект?",
+    "options": [
+      "Биологическое нарушение",
+      "Социальное следствие",
+      "Педагогическая запущенность",
+      "Метод помощи"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое ОВЗ?",
+    "options": [
+      "Ограниченные возможности здоровья",
+      "Общая возрастная зона",
+      "Оценка внешних знаний",
+      "Организация внутренней защиты"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Кто описал типы дизонтогенеза?",
+    "options": [
+      "В.В. Лебединский",
+      "И.П. Павлов",
+      "К. Роджерс",
+      "Дж. Морено"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Чем ЗПР отличается от УО?",
+    "options": [
+      "При ЗПР возможна компенсация и сохранна обучаемость",
+      "При ЗПР страдает только речь",
+      "ЗПР не влияет на обучение",
+      "Они не различаются"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что характерно для РАС?",
+    "options": [
+      "Трудности социального взаимодействия и стереотипии",
+      "Бред и галлюцинации",
+      "Потеря памяти",
+      "Мания"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое тугоухость?",
+    "options": [
+      "Снижение слуха",
+      "Полная слепота",
+      "Нарушение речи",
+      "Нарушение движения"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое слабовидение?",
+    "options": [
+      "Снижение зрения",
+      "Полная слепота",
+      "Нарушение слуха",
+      "Нарушение речи"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое алалия?",
+    "options": [
+      "Системное недоразвитие речи",
+      "Нарушение звукопроизношения",
+      "Заикание",
+      "Потеря речи после травмы"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое ДЦП?",
+    "options": [
+      "Детский церебральный паралич",
+      "Детская церебральная психология",
+      "Диагноз центральной патологии",
+      "Вид терапии"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое сложное нарушение?",
+    "options": [
+      "Сочетание двух и более нарушений",
+      "Одно нарушение",
+      "Педагогическая запущенность",
+      "Одарённость"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое ПМПК?",
+    "options": [
+      "Психолого-медико-педагогическая комиссия",
+      "Психиатрическая больница",
+      "Метод терапии",
+      "Школьный совет"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое инклюзия?",
+    "options": [
+      "Включение детей с ОВЗ в общую среду с условиями",
+      "Изоляция",
+      "Отказ от обучения",
+      "Лечение"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое АОП?",
+    "options": [
+      "Адаптированная образовательная программа",
+      "Ассоциация общих программ",
+      "Анализ обучающих подходов",
+      "Аттестация общих показателей"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что важно при работе с семьёй ребёнка с ОВЗ?",
+    "options": [
+      "Поддержка, информация и уважение",
+      "Обвинение",
+      "Игнорирование",
+      "Изоляция"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое вторичное нарушение?",
+    "options": [
+      "Следствие первичного дефекта и среды",
+      "Биологическое нарушение",
+      "Метод помощи",
+      "Вид диагностики"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что такое компенсация?",
+    "options": [
+      "Замещение или перестройка функций",
+      "Утрата функции",
+      "Наказание",
+      "Изоляция"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Что важно в коррекционной работе?",
+    "options": [
+      "Опора на сохранные функции и системность",
+      "Только наказания",
+      "Только лекции",
+      "Изоляция"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  },
+  {
+    "discipline_id": "special-psych",
+    "question": "Почему важна ранняя помощь?",
+    "options": [
+      "В сензитивные периоды компенсация эффективнее",
+      "Чтобы наказать",
+      "Чтобы изолировать",
+      "Это не важно"
+    ],
+    "correct_index": 0,
+    "link_url": "tickets.html"
+  }
+]

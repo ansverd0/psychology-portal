@@ -1,0 +1,202 @@
+[
+  {
+    "discipline_id": "special-psych",
+    "term": "Специальная психология",
+    "definition": "Отрасль психологии, изучающая развитие людей с нарушениями."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Дефектология",
+    "definition": "Комплекс наук о детях с нарушениями развития."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "ОВЗ",
+    "definition": "Ограниченные возможности здоровья."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Инвалидность",
+    "definition": "Медико-социальный статус при стойком нарушении здоровья."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Дизонтогенез",
+    "definition": "Нарушение хода психического развития."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Первичный дефект",
+    "definition": "Биологическое нарушение."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Вторичный дефект",
+    "definition": "Социальное следствие первичного нарушения."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Компенсация",
+    "definition": "Замещение или перестройка нарушенной функции."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Абилитация",
+    "definition": "Формирование функций, которых не было."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Реабилитация",
+    "definition": "Восстановление утраченных функций."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "ЗБР",
+    "definition": "Зона ближайшего развития."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Недоразвитие",
+    "definition": "Тип дизонтогенеза с тотальным отставанием."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Задержанное развитие",
+    "definition": "Замедление темпа развития с возможностью компенсации."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Повреждённое развитие",
+    "definition": "Нарушение после периода нормального развития."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Дефицитарное развитие",
+    "definition": "Нарушение при дефекте анализаторов или движения."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Искажённое развитие",
+    "definition": "Неравномерное развитие, типичное для РАС."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Дисгармоническое развитие",
+    "definition": "Нарушение эмоционально-волевой сферы при сохранном интеллекте."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Умственная отсталость",
+    "definition": "Стойкое недоразвитие познавательной деятельности."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "ЗПР",
+    "definition": "Задержка психического развития."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "РАС",
+    "definition": "Расстройства аутистического спектра."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "СДВГ",
+    "definition": "Синдром дефицита внимания с гиперактивностью."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Тугоухость",
+    "definition": "Снижение слуха."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Слабовидение",
+    "definition": "Снижение зрения."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Брайль",
+    "definition": "Система чтения для слепых."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Дислалия",
+    "definition": "Нарушение звукопроизношения."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Алалия",
+    "definition": "Системное недоразвитие речи."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Заикание",
+    "definition": "Нарушение плавности речи."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "ДЦП",
+    "definition": "Детский церебральный паралич."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Тьютор",
+    "definition": "Помощник, сопровождающий ребёнка в обучении."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Сложное нарушение",
+    "definition": "Сочетание двух и более нарушений."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "ПМПК",
+    "definition": "Психолого-медико-педагогическая комиссия."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Инклюзия",
+    "definition": "Включение детей с ОВЗ в общую среду с условиями."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "АОП",
+    "definition": "Адаптированная образовательная программа."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Специальные условия",
+    "definition": "Среда и поддержка для обучения ребёнка с ОВЗ."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Гиперопека",
+    "definition": "Чрезмерная опека, мешающая самостоятельности."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Стигма",
+    "definition": "Ярлык и дискриминация."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Вторичное нарушение",
+    "definition": "Следствие первичного дефекта и среды."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Сопровождение",
+    "definition": "Длительная поддержка ребёнка и семьи."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Супервизия",
+    "definition": "Профессиональная поддержка специалиста."
+  },
+  {
+    "discipline_id": "special-psych",
+    "term": "Сензитивный период",
+    "definition": "Период повышенной чувствительности к развитию функции."
+  }
+]
