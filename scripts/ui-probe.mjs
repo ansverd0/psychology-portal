@@ -1149,6 +1149,10 @@ const scenarios = {
       const filters = document.getElementById('practice-filters');
       const summary = filters ? filters.querySelector('.practice-filters__summary') : null;
       const disciplineGroup = document.getElementById('practice-discipline-group');
+      const disciplineTiles = [...document.querySelectorAll('[data-practice-discipline]')].map((b) => ({
+        id: b.getAttribute('data-practice-discipline'),
+        count: Number(((b.querySelector('.practice-tile__count') || {}).textContent || '0').trim()) || 0
+      }));
       const aiPlates = [...document.querySelectorAll('.practice-ai-note, .practice-badge--ai')]
         .filter((el) => el.offsetParent !== null).length;
       return {
@@ -1158,6 +1162,7 @@ const scenarios = {
         filtersOpen: filters ? Boolean(filters.open) : null,
         filtersSummary: summary ? (summary.innerText || '').replace(/\\s+/g, ' ').trim() : '',
         disciplineFilterHidden: disciplineGroup ? Boolean(disciplineGroup.hidden) : null,
+        disciplineTiles,
         aiPlates,
         overflow: document.documentElement.scrollWidth - innerWidth
       };
@@ -1165,7 +1170,11 @@ const scenarios = {
     c.atLeast(list.tasks, 4, '1440: задач практикума не меньше четырёх', list.tasks);
     c.ok(list.levels.length >= 5, '1440: чипы уровней «Все» + уровни из данных', list.levels);
     c.ok(list.filtersOpen === true && list.filtersSummary.length > 0, '1440: фильтры раскрыты, в подписи видно состав фильтра', list);
-    c.ok(list.disciplineFilterHidden === true, '1440: фильтр дисциплины из одного варианта скрыт', list);
+    c.ok(list.disciplineFilterHidden === false && list.disciplineTiles.length > 2,
+      '1440: фильтр дисциплин виден, когда дисциплин больше одной',
+      { hidden: list.disciplineFilterHidden, tiles: list.disciplineTiles.length });
+    c.ok(list.disciplineTiles.every((tile) => tile.count > 0),
+      '1440: в фильтре дисциплин нет пустых плиток', list.disciplineTiles);
     c.ok(list.aiPlates === 1, '1440: ИИ-предупреждение одно на страницу, а не на каждой карточке', list.aiPlates);
     c.ok(/Решено\s+\d+\s+из\s+\d+/.test(list.progress), '1440: прогресс «Решено X из Y»', list.progress);
     c.ok(list.overflow <= 1, '1440: нет горизонтального переполнения', list.overflow);
