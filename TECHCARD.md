@@ -1,385 +1,272 @@
-# TECHCARD — Техническая карта проекта Psy-Education Hub
+# TECHCARD — техническая карта Psy-Education Hub
 
-> Одна актуальная техкарта. Все изменения вносятся сюда. Word-версии не ведутся — актуальна эта карта.
-> Технический бэклог, приоритеты и правила для новых чатов: `TECH-ROADMAP.md`.
-> Обновлено: 2026-11-13
+> Одна актуальная техкарта. Бэклог, правила и история — в [TECH-ROADMAP.md](TECH-ROADMAP.md);
+> текущее состояние и дорожная карта — в [состояние.md](состояние.md).
+> Обновлено: 14.12.2026, Service Worker `psy-hub-v45`.
 
-> **Статус:** этап 1 закрыт; этап 0 закрыт, кроме `S-08` (полное восстановление из бэкапа); в этапе 3 остались `U-10`, `A-07`. Исследовательский бэкенд, клиент сбора и практикум готовы: опросник, трекер и задания верхних уровней (42/42 проверки). Дальше — пилот и запуск выборки. Автотестов нет, проверки ручные (см. «ПРОВЕРКИ»).
+**Сайт:** https://ansverd0.github.io/psychology-portal/ · **Репозиторий:**
+https://github.com/ansverd0/psychology-portal · **Supabase:** `lrjszannmammzzqotaro`.
 
 ---
 
 ## СТЕК
 
-- **Frontend:** Чистый HTML5/CSS3/JS ES6 (без фреймворков)
-- **Backend:** Supabase (PostgreSQL)
-- **Аналитика:** Яндекс.Метрика — только после согласия; Вебвизор не пишет поля ввода
-- **PWA:** Service Worker (sw.js)
-- **Деплой:** GitHub Pages (ветка `gh-pages`, автосинхронизация из `master`), зеркало — Vercel
-- **Сайт:** `https://ansverd0.github.io/psychology-portal/`
+- **Frontend:** чистый HTML5/CSS3/JS, без сборщика и фреймворков.
+- **Backend:** Supabase (PostgreSQL + REST + RPC), RLS включён во всех 21 таблице `public`.
+- **PWA:** Service Worker `sw.js`, cache-first статика, офлайн-страница.
+- **Аналитика:** Яндекс.Метрика `112398882` — только после согласия; Вебвизор не пишет поля.
+- **Деплой:** push в `master` → GitHub Actions `pages.yml` → ветка `gh-pages` → GitHub Pages.
 
 ---
 
-## СТРУКТУРА ПРОЕКТА
+## СТРУКТУРА
 
 ```
-psychology-portal/
-├── index.html              # Главная страница + модальное окно авторизации
-├── tickets.html            # Экзаменационные билеты
-├── cards.html              # Тренажёр терминов
-├── tests.html              # Интерактивные тесты
-├── sections.html           # Разделы психологии (лонгриды)
-├── library.html            # Каталог литературы
-├── news.html               # История изменений
-├── privacy.html            # Политика обработки данных
-├── survey.html             # Опрос: ШАМ + ССПМ (исследование)
-├── practice.html           # Практикум: задания верхних уровней Блума
-├── offline.html            # Офлайн-страница PWA
-├── 404.html                # Автономная страница ошибки (GitHub Pages)
-├── robots.txt              # Индексация
-├── sitemap.xml             # 9 URL
-├── assets/                 # favicon.svg, og-image.png (1200×630)
-├── style.css               # Глобальные стили
-├── sw.js                   # Service Worker (PWA кэш)
-├── README.md, docs/RUNBOOK.md
-├── .github/workflows/      # pages.yml, backup.yml, monitor.yml
-├── db/                     # миграции RLS, версий и исследования
-├── materials/              # исходники контента: disciplines.json, <дисциплина>/inbox|content
-├── scripts/                # backup, db-exec, content-import, docx_tickets, format_tickets, build-disciplines, check-*, ui-probe, mcp
-└── js/
-    ├── supabase-config.js  # Ядро: клиент, PAGE_LOADERS, кэш, SW
-    ├── analytics.js        # Метрика после согласия, защита полей, PsyAnalytics API
-    ├── vitals.js           # Web Vitals: LCP/CLS/INP → localStorage + Метрика
-    ├── auth.js             # Авторизация по анонимным ключам
-    ├── flashcards.js       # Тренажёр терминов
-    ├── quiz.js             # Интерактивные тесты
-    ├── tickets.js          # Экзаменационные билеты
-    ├── sections-wiki.js    # Разделы психологии + вики-эффект
-    ├── news-library.js     # Новости + библиотека
-    ├── bookmarks.js        # Система закладок для tickets и sections
-    ├── disciplines.js      # Реестр дисциплин (генерируется из materials/disciplines.json)
-    ├── disciplines-stats.js # Счётчики материалов + дата новостей (генерируется из materials/*/content)
-    ├── discipline-registry.js # Один компонент «27 дисциплин со статусами» на пять страниц
-    ├── live-search.js      # Живой поиск по названиям (tickets/sections)
-    ├── client-log.js       # Клиентский журнал и панель диагностики (опрос)
-    ├── tracker.js          # Журнал поведения: страницы, время, прокрутка, вкладки
-    ├── survey-data.js      # Тексты пунктов ШАМ и ССПМ, группы
-    ├── survey.js           # Логика опроса: блоки, черновик, отправка
-    ├── practice.js         # Практикум: список, фильтры, оба потока, прогресс
-    ├── vendor/             # supabase-js 2.43.4, DOMPurify 3.0.11, manifest.json (sha256)
+index.html, tickets.html, sections.html, cards.html, tests.html, library.html,
+news.html, privacy.html, survey.html, practice.html, offline.html
+404.html, robots.txt, sitemap.xml, style.css, sw.js
+assets/                 favicon.svg, og-image.png (1200×630)
+db/                     19 SQL-миграций (RLS, исследование, практикум, след)
+materials/              disciplines.json + <дисциплина>/content/*.json
+scripts/                backup, db-exec, content-import, build-disciplines,
+                        check-permissions, check-research, check-vendor,
+                        metrics, export-research, survey-report, practice-report,
+                        ui-probe, mcp-supabase
+scripts/audit/          UI-аудит и человеческие проходы (пишут в .audit/)
+docs/                   RUNBOOK, METHOD-FREEZE, TECHSPEC-FOOTPRINT,
+                        PLAN-RESEARCH, SPEC-PRACTICE, CONTENT-STYLE,
+                        CONTENT-AUDIT, VKR-*, KR-Rumyantseva
+js/
+  supabase-config.js    клиент, PAGE_LOADERS, кэш страниц, SW-регистрация
+  analytics.js          Метрика после согласия, защита полей
+  vitals.js             Web Vitals → localStorage и Метрика
+  ui-notify.js          тосты и уведомления
+  auth.js               анонимный ключ, вход, согласие
+  tickets.js            билеты
+  sections-wiki.js      статьи, сегменты чтения, вики-подсветка
+  flashcards.js         карточки
+  quiz.js               тесты, RPC log_quiz_result
+  news-library.js       новости и библиотека
+  bookmarks.js          закладки (localStorage)
+  disciplines.js        реестр 33 дисциплин (генерируется из materials/disciplines.json)
+  live-search.js        живой поиск
+  tracker.js            журнал событий (event_id, батчи, sendBeacon)
+  survey-data.js        пункты ШАМ и ССПМ
+  survey.js             страница опроса
+  practice.js           практикум: список, фильтры, оба потока, прогресс
+  client-log.js         журнал ошибок и диагностика опроса
+  vendor/               supabase-js 2.43.4, DOMPurify 3.0.11, manifest.json (sha256)
 ```
 
 ---
 
-## БАЗА ДАННЫХ (Supabase)
+## БАЗА ДАННЫХ
+
+21 таблица в `public`, у всех RLS. Основные:
 
 | Таблица | Назначение | Ключевые поля |
-|---------|------------|---------------|
-| `users_profiles` | Анонимные ключи | `user_key` (UNIQUE), `created_at`, `course`, `group_code`, `survey_done`, `essay_done`, `tests_completed_count` |
-| `flashcards` | Карточки терминов | `term`, `definition`, `discipline_id` |
-| `tests` | Вопросы тестов | `question`, `options` (массив), `correct_index`, `link_url`, `discipline_id` |
-| `tickets` | Экзаменационные билеты | `number`, `title`, `recommend_time`, `plan`, `content`, `discipline_id` |
-| `articles` | Статьи лонгридов | `title`, `content`, `discipline_id` |
-| `glossary` | Глоссарий (вики-эффект) | `term`, `definition` |
-| `library` | Каталог литературы | `id`, `title`, `author`, `annotation` |
-| `news` | Ченджлог | `id`, `date`, `title`, `changes` (массив) |
-| `ticket_library` | Билеты → литература | `ticket_id`, `book_id` |
-| `version_control` | Автоверсия контента (триггеры на контентных таблицах) | `version` |
-| `instrument_keys` | Ключи методик: пункт → шкала, знак | `instrument`, `scale`, `item_no`, `sign` |
-| `instrument_responses` | Ответы ШАМ и ССПМ + посчитанные сервером шкалы | `user_key`, `instrument`, `answers`, `scales`, `duration_ms` |
-| `events` | Журнал поведения (цифровой след) | `user_key`, `session_id`, `page`, `event`, `ts`, `dwell_ms`, `scroll_pct` |
-| `deadlines` | Даты зачётов и экзаменов по группам | `course`, `group_code`, `discipline_id`, `kind`, `due_at` |
-| `practice_tasks` | Задания «Практикума» (верхние уровни Блума) | `discipline_id`, `slug`, `level`, `kind`, `criteria`, `options`, `correct_index`, `model_answer`, `active`, `sort_order` |
-| `practice_attempts` | Попытки: choice — `is_correct`, open — `self_score`/`max_score`; пишутся только через RPC | `user_key`, `task_id`, `answer`, `self_score`, `max_score`, `is_correct`, `duration_ms` |
+|---|---|---|
+| `users_profiles` | анонимные ключи | `user_key` (unique), `course`, `group_code`, `survey_done`, `essay_done`, `tests_completed_count`, `is_test` |
+| `disciplines` | 33 дисциплины | `id`, `title`, `short_title`, `emoji` |
+| `tickets` | 380 билетов | `number`, `title`, `recommend_time`, `plan`, `content`, `discipline_id`, `ai_generated` |
+| `articles` | 196 статей | `title`, `content`, `discipline_id`, `source`, `ai_generated` |
+| `flashcards` | 1 192 карточки | `term`, `definition`, `discipline_id` |
+| `tests` | 632 теста | `question`, `options`, `correct_index`, `link_url`, `discipline_id` |
+| `glossary` | 365 терминов | `term`, `definition` |
+| `library` / `ticket_library` | 20 книг и 377 связей | `title`, `author`, `annotation`; `ticket_id`, `book_id` |
+| `news` | 11 записей | `date`, `title`, `changes` |
+| `version_control` | автоверсия контента | `version` (триггеры на контентных таблицах) |
+| `instrument_keys` | ключи методик | `instrument`, `scale`, `item_no`, `sign` |
+| `instrument_responses` | ответы ШАМ и ССПМ | `user_key`, `instrument`, `answers`, `scales`, `duration_ms` |
+| `events` | цифровой след | `user_key`, `session_id`, `page`, `event`, `ts`, `dwell_ms`, `scroll_pct`, `event_id`, `meta` |
+| `study_groups` / `deadlines` | группы и даты сессии | `course`, `group_code`, `discipline_id`, `kind`, `due_at` |
+| `practice_tasks` | 4 задания практикума | `slug`, `level`, `kind`, `criteria`, `options`, `model_answer`, `active` |
+| `practice_attempts` | попытки (только RPC) | `user_key`, `task_id`, `answer`, `self_score`, `max_score`, `is_correct` |
+| `quiz_results` | результаты тестов (только RPC) | `user_key`, `discipline_id`, `score_obtained`, `total_questions`, `percentage` |
+| `session_essays` | эссе (интерфейс ещё не собран) | `user_key`, `motive_text`, `emotion_text`, `evaluation_text`, `regulation_text`, `word_count` |
 
----
-
-## ИДЕНТИФИКАТОРЫ ДИСЦИПЛИН
-
-| Дисциплина | discipline_id |
-|------------|---------------|
-| Общая психология | `general-psych` |
-| Социальная психология | `social-psych` |
-| Возрастная психология | `developmental-psych` |
-
----
-
-## КРИТИЧЕСКИЕ ИСПРАВЛЕНИЯ (после сбоя ЦОД Яндекса)
-
-1. **Метрика неблокируемая** — подключается из `js/analytics.js` только после согласия, внутри `try/catch`. Если `mc.yandex.ru` недоступен — сайт продолжает работу.
-2. **Supabase fallback** — `createClient` обёрнут в `try/catch`; supabase-js лежит локально (`js/vendor/supabase.js`). Если клиент не создался или сеть недоступна — `supabaseClient = null` → `activateLocalDatabaseFallback()` (localStorage-снимок).
-3. **Auth не блокирует** — модальное окно больше не показывается автоматически. Кнопка «Продолжить как гость» всегда доступна. Если Supabase недоступен — показывается alert, сайт работает без авторизации.
-4. **`js/auth.js` в кэше SW** — добавлен в `sw.js` ASSETS.
-
----
-
-## ВИКИ-ЭФФЕКТ (Глоссарий)
-
-- Механизм: все термины из `glossary` сортируются по длине (от длинных к коротким), экранируются спецсимволы, собираются в одно мега-регулярное выражение: `/\b(Термин1|Термин2|КороткийТермин)\b/gi`
-- Замена за один проход по тексту — O(N) вместо O(N×M)
-- Защита от вложенных слов: сортировка по длине предотвращает разрушение
-- Используется в `sections-wiki.js` функция `showSectionContent()`
-
----
-
-## СИСТЕМА АВТОРИЗАЦИИ
-
-- Генерация ключа: «цвет-объект-число» (например, `зеленый-кедр-77`)
-- Сохранение: `localStorage` + INSERT в `users_profiles` (Supabase)
-- Кросс-девайс: ввод старого ключа → SELECT в Supabase → восстановление в localStorage
-- Яндекс.Метрика: `ym(112398882, 'userParams', { UserID: key })` при авторизации (после согласия на аналитику)
-- Режим «гость»: полный доступ к сайту без авторизации
+Дисциплин — 33; материалы есть у 26 (карточки и тесты), билеты — у 15.
 
 ---
 
 ## ЗАГРУЗКА ДАННЫХ
 
-- `PAGE_LOADERS` в `js/supabase-config.js`: каждая страница запрашивает только свои таблицы.
-  - `index` — без Supabase (только авторизация);
-  - `cards` — `flashcards`; `tests` — `tests`; `tickets` — `tickets` + `ticket_library` + `library`;
-  - `sections` — `articles` + `glossary`; `library` — `library`; `news` — `news`.
-- Кэш страницы: `hub_page_cache_<page>` и `hub_page_version_<page>`; старый общий `hub_database_snapshot` автоматически мигрирует при первом визите.
-- Версия контента (`version_control`) обновляется триггерами в БД, вручную не бампается.
+- `PAGE_LOADERS` в `js/supabase-config.js`: каждая страница грузит только свои таблицы.
+  `index` — без Supabase; `cards` — `flashcards`; `tests` — `tests`;
+  `practice` — `practice_tasks`; `tickets` — `tickets` + `ticket_library` + `library`;
+  `sections` — `articles` + `glossary`; `library` — `library`; `news` — `news`.
+- Кэш страницы: `hub_page_cache_<page>`, `hub_page_version_<page>`; снимок рисуется
+  сразу, версия проверяется в фоне.
+- `version_control` обновляется триггерами; вручную не бампается.
+- Массовый импорт: `node scripts/content-import.mjs` — идемпотентный upsert
+  (типы `tickets`, `articles`, `flashcards`, `tests`, `practice`).
+- Реестр дисциплин: `node scripts/build-disciplines.mjs` генерирует `js/disciplines.js`
+  из `materials/disciplines.json`.
+
+---
+
+## АВТОРИЗАЦИЯ
+
+- Ключ «цвет-объект-число» (например, `зеленый-кедр-77`), `localStorage` + INSERT
+  в `users_profiles`; старый ключ вводится на другом устройстве и восстанавливается.
+- Перед созданием ключа — согласие на исследование (`js/auth.js`).
+- Гость читает и решает, но попытки и прогресс остаются только на устройстве.
+- Метрика получает `UserID` только после согласия на аналитику.
+
+---
+
+## ЦИФРОВОЙ СЛЕД
+
+- `js/tracker.js` шлёт батчи в RPC `log_events`; у события есть `event_id` (uuid),
+  повторный батч возвращает 0, старый клиент без `event_id` принимается с дедупом
+  по отпечатку.
+- События: `page_view`, `page_leave`, `ticket_open`, `article_open`, `article_leave`
+  (`article_id`, `dwell_ms`, `scroll_pct`), `test_start`, `test_complete`, `card_flip`,
+  `search`, `bookmark`, `task_open`, `task_submit`, `self_check`, вехи опроса.
+- Скрытая вкладка вычитается из времени статьи; ночные сессии режутся по МСК.
+- Метрики считает `scripts/metrics.mjs` (25 самопроверок), выгрузку —
+  `scripts/export-research.mjs` (`users.csv`, `events.csv`, `essays.csv`,
+  `practice.csv`, `funnel.csv`, словарь).
+
+---
+
+## ПРАКТИКУМ
+
+- `practice.html` + `js/practice.js`: сайдбар с прогрессом, фильтры дисциплин и уровней,
+  список задач, карточка задания.
+- Потоки: `choice` — выбор → «Проверить» → RPC `submit_practice_attempt`;
+  `open` — ответ → критерии 0/1/2 → «Сохранить попытку» → эталон.
+- Гость проверяет себя без записи; ключ сохраняет попытку в БД.
+- `?task=<id>` + `pushState`/`popstate`; F5 сохраняет задание и прокрутку.
+- Сейчас 4 задания (`general-psych`), 2 проверочные попытки.
 
 ---
 
 ## SERVICE WORKER
 
-- Версия: `psy-hub-v38` (v22 → v38: раунды 2–5 интерфейса, опрос по методикам, вехи журнала на странице опроса, таймаут опроса, защита трекера, реестр дисциплин, запись результатов тестов, практикум, спринты UI2-1 «Экран» / UI2-2 «Практикум» / UI2-3 «Дисциплина»)
-- Стратегия: cache-first для статики, network-first для навигации с таймаутом 2.5 с
-- Кэширует все HTML, CSS, JS, шрифты; Supabase-запросы исключены
-- В `ASSETS` также `js/vitals.js` (добавлен в v13)
-- Фолбек навигации — `offline.html`
-- Ошибка `cache.add()` не валит установку
-- Обновление: `self.skipWaiting()` + очистка старых кэшей; при `controllerchange` показывается баннер «Доступна новая версия» без принудительного reload
+- `CACHE_NAME = 'psy-hub-v45'`. При любом изменении файлов из `ASSETS` — поднять версию.
+- cache-first для статики, network-first для навигации с таймаутом 2.5 с,
+  фолбек — `offline.html`; ошибка `cache.add()` не валит установку.
+- Обновление: `skipWaiting` + баннер «Доступна новая версия» без принудительного reload.
+- Supabase-запросы не кэшируются.
 
 ---
 
 ## WEB VITALS
 
-- Модуль `js/vitals.js` (без зависимостей) на всех страницах, кроме служебных исключений нет — включён и в `offline.html`.
-- Метрики: **LCP** (`largest-contentful-paint`), **CLS** (сессионные окна по 1 с, максимум 5 с), **INP** (Event Timing, `durationThreshold: 40`), плюс **FCP** и **TTFB**.
-- Отчёт формируется один раз на `pagehide`/`visibilitychange → hidden`.
-- Свой лог: `localStorage['hub_web_vitals']` — последние 20 загрузок (страница, метрики, viewport, тип соединения).
-- Метрика: только после согласия, через `window.PsyAnalytics.trackVitals()` (`params` + цель `web_vitals`).
-- Ручная проверка в консоли: `hubVitals.latest()`, `hubVitals.log()`, `hubVitals.clear()`.
+- `js/vitals.js` на всех страницах: LCP, CLS, INP, FCP, TTFB.
+- Отчёт один раз на `pagehide`/`visibilitychange`; `localStorage['hub_web_vitals']` —
+  последние 20 загрузок; в Метрику — только после согласия.
+- В консоли: `hubVitals.latest()`, `hubVitals.log()`, `hubVitals.clear()`.
 
 ---
 
-## SEO И ШАРИНГ
+## SEO И ДОСТУПНОСТЬ
 
-- `meta description` и favicon (`assets/favicon.svg`) — на 11 страницах (кроме `404.html`); абсолютный `canonical` и OG-теги (`og:type`, `og:locale=ru_RU`, `og:site_name`, `og:image` 1200×630, `og:image:width/height/alt`) и `twitter:card=summary_large_image` — на 10 (кроме `404.html` и `survey.html`).
-- `og:image` — `assets/og-image.png`, простой шаблон (Pillow, фон `#1a365d`); можно заменить своим, теги трогать не нужно.
-- `robots.txt` и `sitemap.xml` (9 URL, без `offline.html` и `survey.html`) в корне. Для project-сайта GitHub Pages `robots.txt` в подпапке краулеры не читают (нужен корень домена) — sitemap лучше добавить в Search Console вручную.
-- `404.html` автономна: инлайн-стили, абсолютная ссылка на главную. GitHub Pages отдаёт её на любой глубине URL, поэтому относительные пути там не работают — осознанное исключение из правила «только относительные пути».
-- Плитки главного меню — `<a href>` с `:focus-visible` (переход в текущей вкладке); модалка авторизации — `role="dialog"`, `aria-modal`, крестик, Esc, focus trap и возврат фокуса на кнопку входа (`js/auth.js`).
+- `meta description` — на 11 страницах; `canonical` + OG/Twitter — на 10
+  (кроме `404.html` и `survey.html`); favicon и `og-image` в `assets/`.
+- `robots.txt`, `sitemap.xml` (9 URL), автономная `404.html`.
+- Плитки меню — ссылки `<a href>` с `:focus-visible`; модалка — `role="dialog"`,
+  `aria-modal`, Esc, focus trap, возврат фокуса.
+- Печать билета: Ctrl+P на `tickets.html` — без шапки, меню и подвала.
 
 ---
 
 ## БЕЗОПАСНОСТЬ: CSP
 
-- На 11 контентных страницах `<meta http-equiv="Content-Security-Policy">` сразу после `viewport` (`404.html` автономна, CSP не использует).
-- Политика: `default-src 'self'`; скрипты — `'self' 'unsafe-inline'` + `https://mc.yandex.ru`; стили — `'self' 'unsafe-inline'` (inline-атрибуты в HTML); изображения — `'self' data: https://mc.yandex.ru`; `connect-src` — Supabase и Метрика; `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`.
-- `Referrer-Policy` — `<meta name="referrer" content="strict-origin-when-cross-origin">`.
-- Ограничение: GitHub Pages не отдаёт HTTP-заголовки, поэтому `X-Content-Type-Options`, `frame-ancestors` и HSTS задать нельзя; `'unsafe-inline'` сохраняется: после `U-01` плитки стали ссылками, но inline-обработчики (`tests.html`) и inline `<script>` в `privacy.html` остаются.
-- Проверено в Chrome: CSP-нарушений нет на 1440/1024/768/390 px; Метрика после согласия грузится без блокировок.
+- На 11 контентных страницах `<meta http-equiv="Content-Security-Policy">` и
+  `Referrer-Policy`; `404.html` автономна.
+- `default-src 'self'`; скрипты — `'self' 'unsafe-inline'` + `https://mc.yandex.ru`;
+  стили — `'self' 'unsafe-inline'`; `connect-src` — Supabase и Метрика.
+- GitHub Pages не отдаёт HTTP-заголовки, поэтому HSTS, `frame-ancestors` и
+  `X-Content-Type-Options` недоступны — только meta-CSP.
 
 ---
 
-## VENDOR-БИБЛИОТЕКИ
+## VENDOR
 
-- `js/vendor/supabase.js` — supabase-js 2.43.4, `js/vendor/dompurify.min.js` — DOMPurify 3.0.11; лежат локально, без CDN.
-- Версии, размеры и sha256 — `js/vendor/manifest.json`.
-- Проверка: `node scripts/check-vendor.mjs` (код 1 при расхождении).
-- После замены файла: `node scripts/check-vendor.mjs --update`, затем поднять `CACHE_NAME` в `sw.js`.
+- `js/vendor/supabase.js` — supabase-js 2.43.4; `js/vendor/dompurify.min.js` — DOMPurify 3.0.11.
+- Версии, размеры и sha256 — `js/vendor/manifest.json`; проверка —
+  `node scripts/check-vendor.mjs` (код 1 при расхождении).
+- После замены файла: `node scripts/check-vendor.mjs --update`, затем поднять `CACHE_NAME`.
 
 ---
 
 ## ПРОВЕРКИ
 
-- `Get-ChildItem js\*.js | ForEach-Object { node --check $_.FullName }` — синтаксис.
-- `node scripts/check-permissions.mjs` — 28/28 прав anon; `node scripts/check-vendor.mjs` — sha256 vendor.
-- `npm run check:ui` — headless Chrome: раскладка 390–1920, закладки, поиск, мобильная навигация, офлайн/ретрай, подвал, диагностика опроса, зависшая сеть на опросе, практикум (список, фильтры, оба потока на заглушке RPC, кэш SW), аудит 12 страниц × 3 ширины. 14 сценариев, 157 проверок; код возврата 1 при падении.
-- `git diff --check` — пробелы/конфликты; `git status` — нет секретов и мусора.
-- Браузер (локальный `python -m http.server 8767`): 1440/1024/768/390 px, консоль без CSP-ошибок; Tab/Enter по плиткам; Esc и focus trap в модалке; 404 на несуществующий путь; Ctrl+P на `tickets.html`.
-- После пуша: `sw.js` с новым `CACHE_NAME`; `robots.txt` и `sitemap.xml` — 200.
+| Команда | Что проверяет | 14.12.2026 |
+|---|---|---|
+| `npm run check:ui` | headless Chrome: раскладка, закладки, поиск, опрос, офлайн, практикум, аудит страниц | **179/179**, 0 упавших |
+| `npm run test:metrics` | формулы `metrics.mjs` | **25/25** |
+| `node scripts/check-research.mjs` | RPC исследования и практикума | все PASS (45) |
+| `node scripts/check-permissions.mjs` | права `anon` | **28/28** |
+| `node scripts/check-vendor.mjs` | sha256 vendor | совпадает |
+| `node scripts/practice-report.mjs` | задания и попытки | 4 задачи, 2 попытки |
+
+Ручная проверка: 1440/1024/768/390 px без горизонтального скролла; Tab/Enter по плиткам;
+Esc и focus trap в модалке; 404 на несуществующий путь; Ctrl+P на `tickets.html`;
+в консоли нет ошибок CSP.
 
 ---
 
-## ИЗВЕСТНЫЕ ПРОБЛЕМЫ
+## ИЗВЕСТНЫЕ ПРОБЛЕМЫ И ДОЛГ
 
-Актуальный бэклог и приоритеты — в `TECH-ROADMAP.md`. В этом файле оставлены только подтверждённые пункты:
-
-- HTTP-заголовки безопасности (`X-Content-Type-Options`, HSTS, `frame-ancestors`) на GitHub Pages недоступны — работает только meta-CSP (`S-04`);
-- нет unit-тестов; UI-регрессия есть локально (`npm run check:ui`, headless Chrome), но в CI не подключена (`A-03`–`A-05`);
-- сбор данных исследования готов: опросник (ШАМ+ССПМ), трекер поведения и практикум, 42 проверки (`scripts/check-research.mjs`); не хватает выгрузки и анализа (`R-09`);
-- нет админки, контент правится через Table Editor (`O-01`);
-- из этапа 3 остались `U-10` (копирование ключа/QR) и `A-07` (закладки по id).
+- HTTP-заголовки безопасности на GitHub Pages недоступны — только meta-CSP.
+- Нет unit/E2E в CI; `check:ui` запускается локально (`A-03`–`A-05`).
+- Нет админки, контент правится через Table Editor (`O-01`).
+- Из этапа 3 остались `U-10` (копирование ключа/QR) и `A-07` (закладки по id).
+- Из этапа 2 остались `R-07` (эссе), `R-08` (офлайн-очередь), `R-10` (админка
+  исследователя), `R-12` (отзыв согласия).
+- `SUPABASE_PAT` в GitHub Secrets не обновлён — бэкап в Actions красный с 17.11.
+- Практикум: 4 задания на 1 дисциплину из 26; эссе-интерфейса нет.
 
 ---
 
 ## ИНТЕРФЕЙС
 
-### Спринт UI2-1 «Экран» (2026-11-13, выполнено, SW v36)
+Текущий вид — живая сборка `db70636` плюс блоки спринта «Практикум»: `:root`-токены,
+`.page-head`, `.auth-modal`, `.skip-link`, раздел практикума. Спринты «Экран» и
+«Дисциплина» откатаны 21.11.2026, реестр дисциплин на пяти учебных страницах
+не внедрён. Новые UI-задачи `UI2-14`…`UI2-29` не планируются.
 
-План и критерии — [docs/PLAN-UI-2026-11-13.md](docs/PLAN-UI-2026-11-13.md), задачи `UI2-00`–`UI2-05`.
-
-- **Измерительный харнесс в репозитории.** `.audit/ui-audit-2026-11-13.mjs` и 13 человеческих проходов перенесены в `scripts/audit/`: `APP_BASE`, `CHROME_PATH` и `AUDIT_OUT` из env, пути считаются от корня репозитория. `scripts/audit/README.md` — как запускать.
-- **Токены.** В `style.css` появился `:root`: цвет, 8 кеглей, шаг 4 px, 4 радиуса, 2 тени, `--measure: 62ch`, `--container: 1200px`, `--tap: 44px`, брейкпоинты. Новые правила берут значения только из токенов; старые переводятся по мере правок (С4).
-- **Шапка — компонент.** Лозунг `h2` удалён с 7 страниц, у `index.html` убраны инлайн-стили шапки, `.practice-header` заменён общим `.page-head`. Возврат — ссылка 44×44 над `h1`, заголовок 24/700 (20 на ≤480), одна подпись 14/1,45. Высота шапки на 390: 417 → 118 (`tickets`), 146 → 48 (`index`), на всех 12 ≤ 120; `contentStart` 487 → 172.
-- **Мера строки.** `.content-text` — `max-width: 62ch`, `text-align: left`, `line-height: 1.6`; выключка убрана в конспекте, статьях и новостях; `.menu-item p` вынесен из селектора конспекта; политика читается той же колонкой (135 → 71 знак). 1440: 103/105 → 67/68, новости 390: 32 → 41.
-- **Ссылки, контраст, тап-таргеты.** Глобальные `a`/`:hover` вместо `#0000EE`; `--line-strong` для границ полей и неактивной звезды (1.49 → 3.31); пустой поиск 4.02 → 7.5; звезда и крестик модалки 44×44; чекбокс согласия — вся подпись 44 px; кегль < 12 px поднят до 12.
-- **Клавиатура.** Первая ссылка в `body` — `.skip-link` «К содержанию» на всех 12 страницах, у `main` есть `id`.
-- **Плашка согласия и уведомления.** Плашка 211 → 139 px, высота пишется в `--consent-h`, место резервируется в подвале, FAB и «наверх» поднимаются над ней (перекрытие 3016 px² → 0). Тосты ушли из правого верхнего угла вниз над FAB, модалка входа блокирует прокрутку (`body.modal-open`), полоса «облако недоступно» стоит под шапкой.
-- **Новости.** Инлайн-стили карточки заменены классом `.news-card`; на 390 убраны двойные отступы.
-- **Проверки.** `node scripts/ui-probe.mjs` — 161/161, 0 упавших (сценарий `layout` обновлён под новую раскладку: заголовок слева, ID-чип справа, текст по левому краю). Снимки и `measure.json` — `.audit/ui2-s1-before/` и `.audit/ui2-s1-after2/`.
-
-### Спринт UI2-2 «Практикум» (2026-11-14, выполнено, SW v37)
-
-План и критерии — [docs/PLAN-UI-2026-11-13.md](docs/PLAN-UI-2026-11-13.md), задачи `UI2-06`–`UI2-10`.
-
-- **Выход из результата (`UI2-06`).** Верхняя панель задания закреплена (`position: sticky`, «← К списку / Следующее →»); «Проверить» / «Показать критерии» — прилипающая кнопка у низа кадра, поднимается над плашкой согласия; под результатом — своя панель «Следующее / К списку»; в результате строка «Ваш ответ: … неверно/верно». `nextTop` после ответа: 360×740 −914 → 16, 1366×768 −650 → 16; «Проверить» в кадре сразу после открытия: 1148 → 497 (360) и 838 → 654 (1366); «К списку» возвращает карточку в кадр (−988 → 80 на 360).
-- **Честный прогресс (`UI2-07`).** Гостевые попытки (и choice, и open) пишутся в `hub_practice_progress_v1`; «Пройдено 0 из 4» → «Решено 1 из 4» ещё до сохранения в БД; статус «Не начато» с точкой и «Решено»; кнопка гостя «Проверить себя» вместо «Сохранить попытку»; вердикт и разбор выше плашки «Попытка сохранена на этом устройстве»; после результата форма блокируется (радио, textarea, сохранение).
-- **Адрес задания (`UI2-08`).** `?task=<id>`; из списка — `history.pushState`, «Следующее» — `replaceState`, Back/Forward — `popstate`; ссылка открывается напрямую; F5 в задании возвращает то же задание и ту же прокрутку (`hub_practice_scroll_v1` в sessionStorage). Снимается при каждом открытии задания и при возврате к списку.
-- **Первый экран (`UI2-09`).** Шапка на 360: 97 → 68 px — ID-виджет вернулся в строку заголовка (`.page-head__widget`), преамбула — одна подпись. Сайдбар на телефоне — не карточка: «Решено N из M», плашка пилота, фильтры в `<details>` (свёрнуты ≤768, раскрыты на ПК), фильтр дисциплины скрыт, пока дисциплина одна. Первая карточка на 360×740: 608 → 289 px. Уровни подписаны действием («Разобрать случай», «Сравнить подходы», «Оценить вывод», «Составить план») + строка пояснения; в открытом ответе схема 1-2-3 до ответа; ИИ-предупреждение одно на страницу вместо бейджа в каждой задаче.
-- **Модалка ID (`UI2-10`).** Заголовок «Сохранить попытки и вернуться к ним», слова «активация», «опросы», «эссе» убраны; шаг 1 — согласие на исследование (его требует `js/auth.js` перед созданием ID), шаг 2 — вход или новый ID; гость — «попытки останутся на этом устройстве». Разметка переведена на классы `.auth-modal*`, значения — из `:root`.
-- **Проверки.** `node scripts/ui-probe.mjs` — **177/177** (было 161; сценарий `practice` 41 → 57: первая карточка ≤ 300 px на 360, `nextTop` в кадре, «Ваш ответ», блокировка формы, гостевой прогресс после F5, `?task=`/Back, слова модалки). Замеры приёмки — `scripts/audit/practice-metrics.mjs` (`$env:METRICS_OUT`): `.audit/practice-s2-before.json` и `practice-s2-after.json`; человеческие снимки — `.audit/human-practice-s2-before/` и `human-practice-s2-after/` (`$env:HUMAN_OUT`).
-
-### Спринт UI2-3 «Дисциплина» (2026-11-14, выполнено, SW v38)
-
-План и критерии — [docs/PLAN-UI-2026-11-13.md](docs/PLAN-UI-2026-11-13.md), задачи `UI2-11`–`UI2-13`.
-
-- **Реестр дисциплин (`UI2-11`).** Один компонент `js/discipline-registry.js` на пяти страницах: главная, билеты, разделы, тесты, карточки. 27 строк `[data-discipline]` со статусами «билеты / статьи / карточки / тесты / задания»; у 11 дисциплин без материалов — честный текст «материалов пока нет» (без ссылок: ссылаться не на что), у остальных 16 — чипы-ссылки на те типы, что действительно есть. Данных из сети компонент не требует: реестр из `js/disciplines.js`, счётчики из `js/disciplines-stats.js`.
-- **Счётчики из сборки.** `scripts/build-disciplines.mjs` теперь пишет и `js/disciplines-stats.js` из `materials/*/content/*.json`: 168 билетов, 129 статей, 597 карточек, 292 теста, 4 задания; 16 дисциплин с материалами, 11 без. Сверка «строка реестра ↔ materials» — расхождений 0 (скрипт `scripts/audit/discipline-metrics.mjs`). Дата «Что нового» — последняя запись `news` (REST на этапе сборки, только чтение; без сети остаётся прежняя, сборка не падает).
-- **Главная по варианту A (`UI2-12`).** Лозунг-подпись переехал в `.page-head`, `main` без инлайн-стилей; «Дисциплины с материалами» — 5 строк `.lead` по числу билетов (53/40/31/28/16) с честной метой; `details` «Все 27 дисциплин · у 11 материалов пока нет»; инструменты — 7 чипов 44 px; «Что нового → 31.10.2026 · Политика данных» строкой внизу; кнопка ID осталась чипом в шапке. Первая дисциплина на 390 — 152 px (было: первая плитка «Что нового» на 220 px, дисциплин в первом экране 0), все 5 лидов в кадре 844. Запросов к Supabase на главной — **0** (проверено CDP Network).
-- **Переходы в контенте (`UI2-13`).** В конце конспекта и статьи — `← Предыдущий / Билет N из M / Следующий →` (`data-content-prev|next|pos`); переключение меняет конспект на месте и ставит его в кадр с зазором 16 px на 390 и 1440 (мгновенная прокрутка + повтор на следующем кадре: плавная уезжала вместе с привязкой прокрутки при смене высоты документа). Внутренние окна 260/250/240/224 px сняты: список вопросов и статей — `details`-шторка, высота по содержимому (`clientH = scrollH`: вопросы 240/1662 → 1993/1993, статьи 224/1330 → 1537/1537, плитки 260/588 → 588/588). Ссылки из реестра несут `?discipline=`: `tickets.html` (новое, открывает дисциплину в навигации), `sections.html` (было), `cards.html` и `tests.html` (новое, включает нужную дисциплину).
-- **Проверки.** `node scripts/ui-probe.mjs` — **209/209**, 0 упавших (было 177; новый сценарий `disciplines` — 30 проверок: 27/11 на 5 страницах, счётчики против сборки, 0 запросов на главной, дата против `news`, `clientH = scrollH`, «1 клик → список, 2 → конспект», N из M, переход без ухода на верх, `?discipline=`). Замеры приёмки — `scripts/audit/discipline-metrics.mjs` (`$env:METRICS_OUT`): `.audit/ui2-s3-before.json` и `ui2-s3-after.json`; снимки — `.audit/ui2-s3-before/` и `ui2-s3-after/`, человеческие проходы — `.audit/ui2-s3-human/`.
-
-### Спринт UI2-3.1 «Действия» (2026-11-20, откатан в тот же день, SW v41)
-
-Решение владельца 20.11.2026: главная ориентирует по действиям, а не по темам — вариант A («дисциплины сразу») первым экраном не подошёл.
-
-- **Действия первым экраном (`UI2-30`).** `main.home` начинается с «С чего начать»: пять карточек `.home-action` — «Готовлюсь к экзамену» (билеты), «Проверяю знания» (тесты), «Учу термины» (карточки), «Разбираю тему» (разделы и статьи), «Решаю задачи» (практикум). Число в каждой — из `js/disciplines-stats.js` (168 билетов, 292 теста, 597 карточек, 129 статей, 4 задания), а не хардкод. Строки рендерит `js/discipline-registry.js` по `[data-home-actions]`; в разметке страницы — только пустой контейнер, поэтому нулевая сборка не ломает главную.
-- **Дисциплины — вторым блоком.** «Или по дисциплине»: те же 5 лидов по числу билетов и `details` «Все 27»; литература и опрос ушли в «Ещё» — 2 чипа вместо 7. Порядок чтения: действие → инструмент → тема.
-- **Замеры (390×844, чистый профиль):** первая карточка на 153 px (было 152 у первой дисциплины), все 5 действий в кадре, первая дисциплина — 588 px, 0 запросов к Supabase; 1440×900 — 163/598 px. **Проверки:** `node scripts/ui-probe.mjs` — **216/216** (было 209; +7: пять действий, их порядок и ссылки, числа из сборки, первая ≤ 260 px, ≥ 4 в кадре, дисциплины после действий, клик «Готовлюсь к экзамену» → страница билетов с выбором дисциплины). Замеры — `scripts/audit/discipline-metrics.mjs` (`METRICS_OUT=ui2-s3-actions` → `.audit/ui2-s3-actions.json`), снимки — `scripts/audit/home-actions-shots.mjs` → `.audit/ui2-s3-actions-shots/`.
-
-**Откат `UI2-30` (20.11.2026, SW `v41`).** Владелец: «верни плитки на главной странице, не смотрится этот вид со списком»; усилия — в контент и практикум, дизайн главной отложен. Главная сделана как живой сайт (`db70636`): шапка 1200 px — «Психология образования» 32 px и подпись 16 px; сетка `.home--tiles .menu-grid` 1000 px по центру, три колонки с 769 px, одна колонка на телефоне; практикум и опрос — во всю строку. Разметка в `index.html`, рендера нет: из `js/discipline-registry.js` убраны `makeAction`/`renderActions` и массив `ACTIONS`, `[data-home-actions]` больше нигде не встречается. Дисциплины с числами остались на пяти учебных страницах (реестр `UI2-11` не тронут); на главной из сборки берётся только дата «Что нового» (`[data-news-date]`), запросов к Supabase — 0. **Проверка** — снимки и замеры `.audit/shots/home-tiles-1440.png`, `home-tiles-390.png`: 1440 — сетка 1000 по центру (центр 720, экран 720), шапка 1200, плитки 303 px, три в ряду, практикум и опрос 960; 390 — одна колонка, плитки 330 px, переполнения 0, первый ряд на 151 px. `check:ui` по просьбе владельца не прогонялся; проверки главной в `scripts/ui-probe.mjs` обновлены под новую раскладку. Детали — `TECH-ROADMAP` §4, этап 7.
-
-### Откат спринтов 1 и 3 (2026-11-21, SW v42)
-
-Решение владельца 21.11.2026: оставить группы 2 «Практикум», 4 «Цифровой след», 7 «Документы», 8 «Инструменты»; спринт 1 «Экран», спринт 3 «Дисциплина» и главную по действиям откатить до живой сборки `db70636` — «перегружают и ломают интерфейс». Итоговое дерево собрано от живого коммита заново, а не откатом отдельных файлов.
-
-- **Что стало как на живом сайте:** `index.html` (восемь плиток `.menu-item`, центрированная шапка «Психология образования» 32 px, подпись 16 px), остальные 11 страниц, `js/news-library.js`, `js/analytics.js`, `js/auth.js`, `js/supabase-config.js`; выключка по ширине и плашка согласия 211 px вернулись вместе с ним.
-- **Что осталось от спринта 2:** `practice.html` и `js/practice.js` целиком (результат с панелью «Следующее / К списку», гостевой прогресс, `?task=`, аккордеон фильтров). В `style.css` добавлены только нужные блоки из `4870f3e`: токены `:root`, компонент `.page-head`, раздел практикума, `.auth-modal`, `.skip-link` — правило `header, .page-head` сужено до `.page-head`, чтобы не менять шапки остальных страниц.
-- **Что осталось от цифрового следа v1:** `js/tracker.js` (event_id, идемпотентность), сегменты статьи в `js/sections-wiki.js`, события `search`/`bookmark`/`test_start`, отчёты `scripts/metrics.mjs`, `scripts/export-research.mjs`, миграция `db/2026-11-15_footprint_v1.sql`, `survey-report` без тестовых ключей.
-- **Дефект отката, найденный проверкой:** `js/sections-wiki.js` потерял `sectionGroup` и `sectionsCurrentSection` (они приходили из спринта 3, а код сегментов статьи — из группы 4). Без них `showSectionContent` падал с `ReferenceError`, и ни одна статья не открывалась. Восстановлены объявления и передача раздела (`renderArticlesColumn(..., section)`, `showSectionContent(article, section)`).
-- **Проверки:** `node scripts/ui-probe.mjs` — **179/179**, 0 упавших. Сценарий `disciplines` (реестр 27, `?discipline=`) снят вместе со спринтом 3; проверки шапки на 390 (30 px), сетки плиток, выключки, плашки согласия и первого экрана практикума переписаны под живой вид. Снимки — `.audit/shots/rollback-{index,practice}-{1440,390}.png`.
-- **Не тронуто:** база Supabase (миграция следа уже применена, старый клиент совместим), собранные события исследования, документы и аудит-скрипты.
-
-### Раунд 3 «работа с интерфейсом» (2026-11-01, выполнено)
-
-- **Трекер больше не роняет страницу.** На повторном визите `initTickets` из кэша вызывал `PsyTracker.event` до старта трекера → `session` был `null` → исключение обрывало инициализацию до плиток, поиска и панели закладок. Теперь `touchSession()` создаёт сессию, `push()`/`flush()` в `try/catch`, а вызовы в `tickets.js`/`sections-wiki.js` дополнительно защищены.
-- **Тёмный подвал** (`#1a202c`) во всю ширину, прижат к нижнему краю: `body { min-height: 100vh }` + `margin-top: auto`, нижний отступ body скомпенсирован.
-- **Мобильный подвал:** закладки перенесены вправо над кнопкой «наверх», резерв 84 px под кнопки убран, навигация подвала слева у нижнего края.
-- **Закладки на ПК:** кнопка ⭐ с счётчиком рядом с поиском (769–1599), панель — с 1600 px, плавающая кнопка — на телефоне. Счётчик синхронизируется событием `bookmarks:changed`.
-- **tests:** прокрутка к следующему вопросу с запасом 90 px (ПК) и 8 px (телефон), верх сайдбара и карточки теста выровнены, инструкция сокращена.
-- **sections:** убрана вторая инструкция в шапке, пустое состояние нейтральное («Выберите раздел»), вторая колонка шире.
-- **news:** текст выровнен по ширине и на телефоне.
-- **Опрос:** кнопка «Диагностика» убрана из интерфейса, журнал доступен через `window.hubLog`.
-
-### Раунд 2 «работа с интерфейсом» (2026-11-01, выполнено)
-
-- **Закладки — одно состояние.** `saveBookmarks()` шлёт `bookmarks:changed`; `syncBookmarkStars()` пересчитывает звёзды, панель и модалка перерисовываются сами. Удаление в модалке больше не дублирует заголовок (`renderBookmarksPanel` получает `options`), звезда гаснет без перезагрузки.
-- **Закладки на любой ширине.** Правая панель — только с 1600 px; ниже её заменяет плавающая кнопка (раньше в зазоре 769–1120 не было ни того, ни другого).
-- **Поиск.** Вынесен из колонки 120 px на всю ширину навигации (`.nav-search`), общий компонент `js/live-search.js`: debounce, минимум 2 символа, счётчик, клавиатура, Esc. Поиск только по названиям — решение автора.
-- **Ширина.** Конспект: 900 px (960 с 1600 px), колонки 170/220 (190/240), макет 1760 px. На 1280 конспект вырос с 523 до ~700 px.
-- **Мобильные плитки.** Правило `.limited-tiles > * { flex: 0 0 auto }` больше не распространяется на плитки — три в ряд, равной ширины.
-- **Плавающие кнопки.** FAB и «наверх» — 52 px, `bottom: 16`; у подвала запас 84 px на ≤1599, чтобы «Главное меню» не перекрывалось; тултип термина поднят выше кнопок (`z-index: 100001`).
-- **Данные и офлайн.** Любая ошибка Supabase больше не выдаётся за офлайн: с кэшем — тихое «показаны сохранённые» с кнопкой «Обновить», без кэша — карточка ошибки с «Повторить» (загрузка без перезагрузки страницы). Скелетон при первом входе, таймаут 8 с.
-- **Подвал.** Во всю ширину (full-bleed), контент в колонке 1200 px; добавлен на `survey.html`.
-- **Опрос.** `js/client-log.js`: журнал ошибок/сети в localStorage, кнопка «Диагностика», выгрузка `.txt` или копирование. RPC опроса с таймаутом 6 с: если приватный DNS/блокировщик режет `supabase.co`, вместо вечной «Загрузки…» — карточка с объяснением (AdGuard DNS, блокировщик, VPN) и автоповтором при `online`.
-- **Хаб.** Седьмая плитка «Опрос» — во всю ширину сетки; на телефоне шапка выровнена по левому краю.
-
-### Редизайн 2026-10-20 (выполнено)
-
-#### Структура файлов
-```
-js/
-├── bookmarks.js        # НОВЫЙ: система закладок (localStorage)
-```
-
-#### CSS-компоненты (style.css)
-- `.tri-column-layout` — 3 колонки (280px | 1fr | 260px) для tickets/sections
-- `.content-with-sidebar` — 2 колонки (240px | 1fr) для cards/tests
-- `.discipline-sidebar` — сайдбар с вертикальным списком дисциплин
-- `.bookmarks-panel` — панель закладок справа (ПК)
-- `.limited-tiles` — плитки с лимитом 3 строк
-- `.limited-articles` — статьи с лимитом 5 строк
-- `.bookmark-star-btn` — кнопка-звёздочка закладки
-
-#### Закладки (bookmarks.js)
-- Хранение: `localStorage` ключ `hub_bookmarks`
-- Типы: `'ticket'` (билеты), `'article'` (статьи)
-- API: `getBookmarks()`, `addBookmark()`, `removeBookmark()`, `toggleBookmark()`
-- Рендер: `renderBookmarksPanel()`, `updateBookmarkStar()`
-
-### tickets.html
-- ПК: `.tri-column-layout` — слева навигация, центр конспекты, справа закладки
-- Мобильные: `.limited-tiles` (3 строки), `.limited-articles` (5 строк), автопрокрутка
-
-### sections.html
-- ПК: `.tri-column-layout` — слева навигация, центр статьи, справа закладки
-- Мобильные: `.limited-tiles`, `.limited-articles`, автопрокрутка
-- Вики-эффект: исправлен порядок (сначала санитизация, потом wiki-теги)
-
-### cards.html / tests.html
-- ПК: `.content-with-sidebar` — слева сайдбар дисциплин, справа контент
-- Мобильные: `.limited-tiles` для вертикальной прокрутки
-
-### practice.html
-- Лейаут как у `tests.html`: слева прогресс «Пройдено X из Y», плитки дисциплин, чипы уровней;
-  справа список `[data-practice-task]` или открытая карточка `[data-practice-task-view]`.
-- Данные: `PAGE_LOADERS.practice` → `mapPractice` (фильтр `active`, приведение типов).
-  HTML из БД (`situation`, `task`, `model_answer`, `explanation`) санитайзится DOMPurify;
-  `options`/`criteria` выводятся только как `textContent`.
-- Потоки: choice — выбор → «Проверить» → RPC `submit_practice_attempt` → верно/неверно + объяснение;
-  open — ответ → «Показать критерии» → 0/1/2 по каждому критерию → «Сохранить попытку» → эталон.
-- Гость читает и проверяет, но попытка не пишется: плашка «не сохранено» + кнопка создания ID.
-- Хранение: `hub_practice_progress_v1` (попытки, лучший балл, последний результат — без текста ответа),
-  черновик `hub_practice_draft_v1_<id>` с debounce 300 мс; при ключе — слияние с RPC `practice_progress`.
-- События `PsyTracker`: `task_open`, `task_submit`, `self_check` (meta без текста ответа и ФИО).
-- Мобильные: одна колонка, плитки дисциплин по две в ряд; открытая задача прячет сайдбар
-  (`body.practice-task-open`), «К списку» возвращает фильтры.
-
-### Доступность (2026-10-26)
-- Контраст WCAG AA: текст ≥ 4.5:1 (крупный ≥ 3:1). Основные кнопки — `#2b6cb0`, вторичный текст — `#4a5568`, иконки VK/TG/почты затемнены (`U-04`).
-- `:focus-visible` — outline 3 px `#2b6cb0` для ссылок, кнопок, полей и `[tabindex]`; `@media (prefers-reduced-motion: reduce)` отключает анимации/переходы, а `getScrollBehavior()` — плавный скролл.
-- ARIA: `role="group"` + `aria-label` у навигации, `aria-current` на активной папке/вопросе, `aria-pressed` на плитках, `aria-live="polite"` у поиска, вопроса теста и результатов; флэш-карточка — `role="button"`, Enter/Space переворачивают (`U-03`).
-
-### Мобильные и печать (2026-10-26)
-- `viewport-fit=cover` + `env(safe-area-inset-*)` на всех страницах; тап-таргеты кнопок и ссылок — не меньше 44 px (`U-05`).
-- Модалка авторизации: `height: 100dvh` вместо `100%` (корректно при скрытом адресном баре).
-- `@media print` для `body[data-page="tickets"]`: скрыты шапка, навигация, закладки, подвал и баннеры; билет на всю ширину, чёрный текст, поля страницы 15 мм (`U-09`).
+- Главная: 8 плиток `.menu-item`, шапка «Психология образования», запросов к Supabase 0.
+- Мобильные: одна колонка, лимиты списков, плавающие кнопки.
+- Клавиатура и контраст — по пакету `U-01`–`U-09`.
 
 ---
 
 ## КОМАНДЫ
 
 ```powershell
-# Сохранение изменений
-git add .
-git commit -m "описание изменений"
-git push origin master
+# локальный сервер
+python -m http.server 8767 --bind 127.0.0.1
 
-# Деплой
-# Автоматический: GitHub Actions зеркалит master в gh-pages → GitHub Pages
+# проверки
+node scripts/check-permissions.mjs
+node scripts/check-research.mjs
+node scripts/check-vendor.mjs
+node scripts/ui-probe.mjs
+node scripts/metrics.mjs --selftest
+
+# бэкап и миграции
+node scripts/backup-db.mjs
+node scripts/db-exec.mjs db/file.sql --dry-run
+node scripts/db-exec.mjs db/file.sql
+
+# деплой
+git push origin master
 ```
 
 ---
 
 ## ССЫЛКИ
 
-- Сайт (рабочий, доступен из РФ): `https://ansverd0.github.io/psychology-portal/index.html`
-- Зеркало Vercel (может быть недоступно из РФ): `https://psy-education.vercel.app/index.html`
-- GitHub: `https://github.com/ansverd0/psychology-portal`
-- Supabase: `https://supabase.com/dashboard/project/lrjszannmammzzqotaro`
-
+- [TECH-ROADMAP.md](TECH-ROADMAP.md) — бэклог, правила, журнал.
+- [состояние.md](состояние.md) — текущее состояние и дорожная карта.
+- [README.md](README.md) — вход в проект.
+- [docs/RUNBOOK.md](docs/RUNBOOK.md) — эксплуатация и восстановление.
+- [docs/METHOD-FREEZE.md](docs/METHOD-FREEZE.md) — замороженная методика.
+- [docs/TECHSPEC-FOOTPRINT.md](docs/TECHSPEC-FOOTPRINT.md) — цифровой след.
+- [docs/SPEC-PRACTICE.md](docs/SPEC-PRACTICE.md) — практикум.
+- [docs/CONTENT-STYLE.md](docs/CONTENT-STYLE.md) — правила контента.
+- [docs/VKR-2026-11-20.md](docs/VKR-2026-11-20.md) — карта ВКР.

@@ -230,7 +230,7 @@ id может не быть — fallback `discipline_id + '|' + title`, он ж�
 2. `node scripts/db-exec.mjs db/2026-11-15_footprint_v1.sql --dry-run`.
 3. Применить миграцию (без dry-run), затем `check-research`.
 4. Выкатить JS (`tracker.js`, `sections-wiki.js`, `supabase-config.js`, `live-search.js`,
-   `bookmarks.js`, `quiz.js`, `practice.js`), поднять `CACHE_NAME` до `v39`.
+   `bookmarks.js`, `quiz.js`, `practice.js`), поднять `CACHE_NAME` (актуальная версия — в `sw.js`).
 5. Прогнать `export-research --no-write`, `check:ui`, ручной проход.
 6. Коммит после каждого шага; тег/запись в `TECH-ROADMAP` §журнал.
 
