@@ -24,6 +24,7 @@ if (!url || !anon || !service) {
 }
 
 const key = `dsh-research-${Date.now().toString(36)}`;
+const windowGroup = `z${Date.now().toString(36)}`;
 const results = [];
 
 function check(name, actual, expected, detail = '') {
@@ -184,8 +185,24 @@ try {
   });
   check('короткое эссе отклонено', r.status, (s) => s >= 400);
 
+  r = await req('POST', 'rpc/submit_essay', {
+    body: {
+      p_key: key,
+      p_motive: long + ' (повтор)',
+      p_emotion: long + ' (повтор)',
+      p_evaluation: long + ' (повтор)',
+      p_regulation: long + ' (повтор)',
+    },
+  });
+  check('повторное эссе не падает', r.status, (s) => s === 200, r.text.slice(0, 100));
+
   r = await req('GET', `session_essays?user_key=eq.${key}&select=id,word_count`, { token: service });
   check('эссе ровно одно', r.json?.length, (n) => n === 1);
+
+  r = await req('POST', 'rpc/essay_state', { body: { p_key: key } });
+  check('essay_state: эссе отмечено', r.json?.essay_done, (v) => v === true, r.text.slice(0, 100));
+  check('essay_state: флаг essay_submitted', r.json?.essay_submitted, (v) => v === true, r.text.slice(0, 100));
+  check('essay_state: окно и источник возвращены', Boolean(r.json?.open_at && r.json?.close_at && /^(deadlines|fallback)$/.test(r.json?.window_source || '')), (b) => b === true, r.text.slice(0, 100));
 
   // 8. Флаги профиля
   r = await req('GET', `users_profiles?user_key=eq.${key}&select=course,group_code,survey_done,essay_done,tests_completed_count,is_test`, { token: service });
@@ -207,6 +224,35 @@ try {
     body: { p_key: 'no-such-key-xyz', p_session: 'test-session-0002', p_events: batch },
   });
   check('неизвестный ключ отклонён', r.status, (s) => s >= 400);
+
+  // 11. Окно эссе: запасное правило и правило по дедлайну группы
+  r = await req('PATCH', `users_profiles?user_key=eq.${key}`, {
+    token: service,
+    body: { group_code: windowGroup, course: null },
+  });
+  check('профиль переведён в тестовую группу', r.status, (s) => s >= 200 && s < 300, r.text.slice(0, 100));
+
+  r = await req('POST', 'rpc/essay_state', { body: { p_key: key } });
+  check('окно эссе: запасное правило без дедлайнов', r.json?.window_source, (v) => v === 'fallback', r.text.slice(0, 100));
+  check('окно эссе: открывается 30.01.2027', new Date(r.json?.open_at).getTime(), (v) => v === Date.parse('2027-01-30T00:00:00+03:00'));
+  check('окно эссе: закрывается 16.02.2027 00:00 МСК', new Date(r.json?.close_at).getTime(), (v) => v === Date.parse('2027-02-16T00:00:00+03:00'));
+
+  r = await req('POST', 'deadlines', {
+    token: service,
+    body: {
+      group_code: windowGroup,
+      course: 2,
+      discipline_id: 'general-psych',
+      kind: 'exam',
+      due_at: new Date(Date.now() - 2 * 24 * 3600 * 1000).toISOString(),
+    },
+  });
+  check('тестовый дедлайн создан', r.status, (s) => s >= 200 && s < 300, r.text.slice(0, 100));
+
+  r = await req('POST', 'rpc/essay_state', { body: { p_key: key } });
+  check('окно эссе: считается по последнему экзамену группы', r.json?.window_source, (v) => v === 'deadlines', r.text.slice(0, 100));
+  check('окно эссе: открыто сразу после сессии', r.json?.is_open, (v) => v === true, r.text.slice(0, 100));
+  check('окно эссе: доступно 14 дней', new Date(r.json?.close_at).getTime() - new Date(r.json?.open_at).getTime(), (v) => v === 14 * 24 * 3600 * 1000);
 } catch (e) {
   console.error('Ошибка проверки:', e);
   process.exitCode = 1;
@@ -215,6 +261,7 @@ try {
   await req('DELETE', `practice_attempts?user_key=eq.${key}`, { token: service });
   await req('DELETE', `session_essays?user_key=eq.${key}`, { token: service });
   await req('DELETE', `quiz_results?user_key=eq.${key}`, { token: service });
+  await req('DELETE', `deadlines?group_code=eq.${windowGroup}`, { token: service });
   await req('DELETE', `users_profiles?user_key=eq.${key}`, { token: service });
 }
 

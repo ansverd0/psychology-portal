@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mc.yandex.ru; connect-src 'self' https://lrjszannmammzzqotaro.supabase.co https://mc.yandex.ru; font-src 'self'; frame-src https://mc.yandex.ru; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="preconnect" href="https://lrjszannmammzzqotaro.supabase.co" crossorigin>
+    <title>Эссе о сессии / Psy-Education</title>
+    <meta name="description" content="Четыре вопроса о подготовке и сессии — вторая часть анонимного исследования.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/analytics.js" defer></script>
+    <script src="js/vitals.js" defer></script>
+    <style>
+        #essay-app { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px 48px; box-sizing: border-box; align-items: stretch; }
+        .es-card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px -12px rgba(26, 54, 93, .25); margin-top: 20px; width: 100%; box-sizing: border-box; }
+        .es-card h2 { margin: 0 0 12px; color: #1a365d; font-size: 20px; }
+        .es-card p { color: #4a5568; line-height: 1.55; margin: 0 0 12px; }
+        .es-muted { color: #718096; font-size: 13px; }
+        .es-notice { background: #fffaf0; border: 1px solid #fbd38d; border-left: 4px solid #dd6b20; border-radius: 10px; padding: 12px 14px; margin: 14px 0; color: #744210; font-size: 14px; line-height: 1.5; }
+        .es-field { margin: 18px 0; }
+        .es-field label { display: block; font-weight: 600; color: #1a365d; line-height: 1.45; margin-bottom: 8px; }
+        .es-field textarea { width: 100%; min-height: 120px; padding: 12px 14px; border: 2px solid #cbd5e0; border-radius: 10px; font: inherit; font-size: 15px; line-height: 1.5; box-sizing: border-box; resize: vertical; }
+        .es-field textarea:focus { outline: 3px solid #2b6cb0; outline-offset: 1px; border-color: #2b6cb0; }
+        .es-field.is-missing textarea { border-color: #c53030; background: #fff5f5; }
+        .es-field__meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 6px; color: #718096; font-size: 13px; }
+        .es-count.is-ok { color: #2f855a; font-weight: 600; }
+        .es-error { color: #c53030; font-size: 14px; margin: 10px 0; }
+        .es-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 12px 20px; border-radius: 10px; border: 2px solid #2b6cb0; background: #fff; color: #2b6cb0; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; box-sizing: border-box; }
+        .es-btn--primary { background: #2b6cb0; color: #fff; }
+        .es-btn:disabled { opacity: .5; cursor: not-allowed; }
+        .es-btn:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+        .es-card .es-btn { display: flex; width: 100%; }
+        @media (max-width: 420px) {
+            .es-card { padding: 16px; }
+        }
+    </style>
+</head>
+
+<body data-page="essay">
+    <header>
+        <a href="index.html" class="capsule-back-btn">Главное меню</a>
+        <h1>Эссе о сессии</h1>
+    </header>
+
+    <main id="essay-app" aria-live="polite">
+        <noscript>
+            <div class="es-card">
+                <h2>Нужен JavaScript</h2>
+                <p>Эссе работает только с включённым JavaScript. Включите его и обновите страницу.</p>
+            </div>
+        </noscript>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+        <div class="site-footer__top">
+            <div class="site-footer__brand">
+                <span class="site-footer__logo" aria-hidden="true">🧠</span>
+                <div>
+                    <p class="site-footer__brand-title">Психология образования</p>
+                    <p class="site-footer__brand-text">Учебный портал для студентов-психологов</p>
+                </div>
+            </div>
+            <div class="site-footer__contacts">
+                <h2 class="site-footer__heading">Связаться с автором</h2>
+                <p class="site-footer__note">Вопросы, идеи и замечания по порталу — напишите удобным способом.</p>
+                <div class="site-footer__chips">
+                    <a class="contact-chip" href="mailto:ansverd0@gmail.com">
+                        <span class="contact-chip__icon contact-chip__icon--mail" aria-hidden="true">✉</span>
+                        <span class="contact-chip__text">
+                            <span class="contact-chip__label">Почта</span>
+                            <span class="contact-chip__value">ansverd0@gmail.com</span>
+                        </span>
+                    </a>
+                    <a class="contact-chip" href="https://vk.com/ansverd0" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-chip__icon contact-chip__icon--vk" aria-hidden="true">VK</span>
+                        <span class="contact-chip__text">
+                            <span class="contact-chip__label">ВКонтакте</span>
+                            <span class="contact-chip__value">@ansverd0</span>
+                        </span>
+                    </a>
+                    <a class="contact-chip" href="https://t.me/ansverd0" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-chip__icon contact-chip__icon--tg" aria-hidden="true">TG</span>
+                        <span class="contact-chip__text">
+                            <span class="contact-chip__label">Telegram</span>
+                            <span class="contact-chip__value">@ansverd0</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="site-footer__bottom">
+            <span class="site-footer__copy">© 2026 Психология образования</span>
+            <nav class="site-footer__nav" aria-label="Навигация в подвале">
+                <a href="index.html">Главное меню</a>
+                <a href="privacy.html">Политика данных</a>
+            </nav>
+        </div>
+        </div>
+    </footer>
+
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/tracker.js"></script>
+    <script src="js/essay.js"></script>
+</body>
+</html>

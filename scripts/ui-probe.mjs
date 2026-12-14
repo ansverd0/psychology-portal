@@ -1062,6 +1062,212 @@ const scenarios = {
     c.ok(res.options === 10 && res.values[0] === '', 'опрос: 9 групп и пустой пункт', res);
   },
 
+  // Эссе: форма из 4 вопросов, валидация, отправка, окно и ссылка на главной
+  async essay(cdp, base, c) {
+    await setViewport(cdp, 390, 844, true);
+    const key = 'эссе-проверка-77';
+    const openState = {
+      group_code: '821',
+      course: 2,
+      essay_done: false,
+      open_at: '2027-01-30T00:00:00+03:00',
+      close_at: '2027-02-16T00:00:00+03:00',
+      is_open: true,
+      window_source: 'fallback',
+      server_now: '2027-02-01T12:00:00+03:00'
+    };
+    const closedState = {
+      group_code: '821',
+      course: 2,
+      essay_done: false,
+      open_at: '2027-01-30T00:00:00+03:00',
+      close_at: '2027-02-16T00:00:00+03:00',
+      is_open: false,
+      window_source: 'fallback',
+      server_now: '2026-12-14T12:00:00+03:00'
+    };
+
+    await goto(cdp, base, 'index.html', 300);
+    await cdp.eval(`(() => {
+      localStorage.setItem('research_user_key', ${JSON.stringify(key)});
+      localStorage.setItem('__essay_test_key', ${JSON.stringify(key)});
+      localStorage.setItem('__essay_stub_state', ${JSON.stringify(JSON.stringify(openState))});
+      localStorage.removeItem('essay_submitted:${key}');
+      localStorage.removeItem('hub_essay_draft_v1:${key}');
+    })()`);
+
+    const stub = `(() => {
+      const of = window.fetch;
+      const ok = (payload) => Promise.resolve(new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      }));
+      window.fetch = function (input, init) {
+        const url = typeof input === 'string' ? input : (input && input.url) || '';
+        if (url.indexOf('/rest/v1/rpc/essay_state') !== -1) {
+          let cfg = {};
+          try { cfg = JSON.parse(localStorage.getItem('__essay_stub_state') || '{}'); } catch (e) {}
+          const key = localStorage.getItem('__essay_test_key') || '';
+          let done = false;
+          try { done = localStorage.getItem('essay_submitted:' + key) === '1'; } catch (e) {}
+          return ok(Object.assign({}, cfg, {
+            essay_done: done || Boolean(cfg.essay_done),
+            essay_submitted: done || Boolean(cfg.essay_done)
+          }));
+        }
+        if (url.indexOf('/rest/v1/rpc/submit_essay') !== -1) {
+          let body = {};
+          try { body = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+          window.__essayCalls = window.__essayCalls || [];
+          window.__essayCalls.push(body);
+          return ok(80);
+        }
+        if (url.indexOf('/rest/v1/rpc/log_events') !== -1) return ok(0);
+        return of.apply(this, arguments);
+      };
+    })();`;
+    const seed = await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: stub });
+
+    await goto(cdp, base, 'essay.html', 400);
+    await waitFor(cdp, 'document.querySelector("[data-essay-form]")', 15000);
+
+    const form = await cdp.eval(`(() => {
+      const areas = [...document.querySelectorAll('[data-essay-field]')];
+      const labels = areas.map((a) => {
+        const l = document.querySelector('label[for="' + a.id + '"]');
+        return l ? l.textContent : '';
+      });
+      const notice = document.querySelector('.es-notice');
+      return {
+        count: areas.length,
+        keys: areas.map((a) => a.getAttribute('data-essay-field')),
+        max: areas.map((a) => a.maxLength),
+        labels,
+        notice: notice ? notice.textContent : '',
+        submit: Boolean(document.querySelector('[data-essay-submit]'))
+      };
+    })()`);
+    c.ok(form.count === 4 && form.keys.join(',') === 'motive,emotion,evaluation,regulation',
+      'эссе: форма из четырёх вопросов', form);
+    c.ok(form.labels.length === 4 && form.labels.every((t) => t.length > 20),
+      'эссе: у каждого вопроса есть подпись', form.labels);
+    c.ok(/не указывайте ФИО/i.test(form.notice) && /названия групп/i.test(form.notice),
+      'эссе: предупреждение про ФИО и названия групп', form.notice);
+    c.ok(form.max.every((n) => n === 4000) && form.submit,
+      'эссе: лимит 4000 символов и кнопка отправки', form);
+
+    await cdp.eval('document.querySelector("[data-essay-submit]").click()');
+    await sleep(250);
+    const empty = await cdp.eval(`({
+      error: (document.querySelector('[data-essay-error]') || {}).textContent || '',
+      calls: (window.__essayCalls || []).length,
+      missing: document.querySelectorAll('.es-field.is-missing').length
+    })`);
+    c.ok(/минимум 30/i.test(empty.error) && empty.calls === 0 && empty.missing === 4,
+      'эссе: пустая форма не отправляется', empty);
+
+    await cdp.eval(`(() => {
+      document.querySelectorAll('[data-essay-field]').forEach((a) => {
+        a.value = 'коротко';
+        a.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    })()`);
+    await cdp.eval('document.querySelector("[data-essay-submit]").click()');
+    await sleep(250);
+    const short = await cdp.eval(`({
+      calls: (window.__essayCalls || []).length,
+      error: (document.querySelector('[data-essay-error]') || {}).textContent || '',
+      missing: document.querySelectorAll('.es-field.is-missing').length,
+      draft: Boolean(localStorage.getItem('hub_essay_draft_v1:${key}'))
+    })`);
+    c.ok(short.calls === 0 && /минимум 30/i.test(short.error),
+      'эссе: короткий ответ отклоняется', short);
+    c.ok(short.missing === 4 && short.draft,
+      'эссе: ошибки по полям и черновик сохраняются', short);
+
+    const long = 'Осмысленный ответ достаточной длины для проверки отправки эссе.';
+    await cdp.eval(`(() => {
+      const text = ${JSON.stringify(long)};
+      document.querySelectorAll('[data-essay-field]').forEach((a) => {
+        a.value = text + ' ' + a.getAttribute('data-essay-field');
+        a.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    })()`);
+    await cdp.eval('document.querySelector("[data-essay-submit]").click()');
+    await waitFor(cdp, 'document.getElementById("essay-app").getAttribute("data-essay-state") === "submitted"', 10000);
+    const sent = await cdp.eval(`(() => {
+      const calls = window.__essayCalls || [];
+      const body = calls[0] || {};
+      return {
+        calls: calls.length,
+        key: body.p_key,
+        allLong: ['p_motive', 'p_emotion', 'p_evaluation', 'p_regulation']
+          .every((k) => String(body[k] || '').length >= 30),
+        text: document.getElementById('essay-app').innerText,
+        flag: localStorage.getItem('essay_submitted:${key}'),
+        draft: localStorage.getItem('hub_essay_draft_v1:${key}')
+      };
+    })()`);
+    c.ok(sent.calls === 1 && sent.key === key && sent.allLong,
+      'эссе: отправка уходит одним RPC с четырьмя ответами', sent);
+    c.ok(/эссе отправлено/i.test(sent.text) && sent.flag === '1' && !sent.draft,
+      'эссе: после отправки — экран «отправлено», флаг и удалённый черновик', sent);
+
+    await cdp.send('Page.reload');
+    await waitFor(cdp, 'document.getElementById("essay-app").getAttribute("data-essay-state") === "submitted"', 15000);
+    const again = await cdp.eval(`({
+      state: document.getElementById('essay-app').getAttribute('data-essay-state'),
+      form: Boolean(document.querySelector('[data-essay-form]'))
+    })`);
+    c.ok(again.state === 'submitted' && !again.form, 'эссе: повторно не предлагается', again);
+
+    await cdp.eval(`localStorage.removeItem('essay_submitted:${key}'); localStorage.setItem('__essay_stub_state', ${JSON.stringify(JSON.stringify(openState))});`);
+    await goto(cdp, base, 'index.html', 400);
+    await waitFor(cdp, '!document.getElementById("essay-entry").hidden', 15000);
+    const banner = await cdp.eval(`(() => {
+      const a = document.getElementById('essay-entry');
+      return {
+        href: a.getAttribute('href'),
+        text: a.innerText,
+        visible: a.offsetParent !== null,
+        menu: document.querySelectorAll('.menu-item').length
+      };
+    })()`);
+    c.ok(banner.href === 'essay.html' && /Эссе/i.test(banner.text) && banner.visible,
+      'главная: при открытом окне видна ссылка на эссе', banner);
+    c.ok(banner.menu === 8, 'главная: восемь плиток меню не меняются', banner.menu);
+
+    await cdp.eval(`localStorage.setItem('__essay_stub_state', ${JSON.stringify(JSON.stringify(closedState))});`);
+    await goto(cdp, base, 'index.html', 400);
+    await sleep(1200);
+    const hidden = await cdp.eval(`(() => {
+      const a = document.getElementById('essay-entry');
+      return { hidden: a.hidden, display: getComputedStyle(a).display };
+    })()`);
+    c.ok(hidden.hidden && hidden.display === 'none', 'главная: при закрытом окне ссылки нет', hidden);
+
+    await goto(cdp, base, 'essay.html', 400);
+    await waitFor(cdp, 'document.getElementById("essay-app").getAttribute("data-essay-state") === "closed"', 15000);
+    const closed = await cdp.eval(`({
+      text: document.getElementById('essay-app').innerText,
+      form: Boolean(document.querySelector('[data-essay-form]'))
+    })`);
+    c.ok(!closed.form && /откроется/i.test(closed.text) && /2027/.test(closed.text),
+      'эссе: до окна — дата открытия, без формы', closed.text.slice(0, 160));
+
+    await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: seed.identifier });
+    await cdp.eval(`localStorage.removeItem('research_user_key'); localStorage.removeItem('__essay_stub_state'); localStorage.removeItem('__essay_test_key'); localStorage.removeItem('essay_submitted:${key}'); localStorage.removeItem('hub_essay_draft_v1:${key}');`);
+    await goto(cdp, base, 'essay.html', 400);
+    await waitFor(cdp, 'document.getElementById("essay-app").getAttribute("data-essay-state") === "no-key"', 15000);
+    const noKey = await cdp.eval(`({
+      text: document.getElementById('essay-app').innerText,
+      form: Boolean(document.querySelector('[data-essay-form]')),
+      link: Boolean(document.querySelector('#essay-app a[href="survey.html"]'))
+    })`);
+    c.ok(!noKey.form && /ключ/i.test(noKey.text) && noKey.link,
+      'эссе: без ключа — просьба открыть опрос, без формы', noKey.text.slice(0, 160));
+  },
+
   async visual(cdp, base, c) {
     const pages = [
       ['index.html', 1440, 900, false, 'v-index-1440.png'],
@@ -1192,13 +1398,18 @@ const scenarios = {
         return {
           name,
           page: urls.some((u) => u.endsWith('/practice.html')),
-          script: urls.some((u) => u.endsWith('/js/practice.js'))
+          script: urls.some((u) => u.endsWith('/js/practice.js')),
+          essayPage: urls.some((u) => u.endsWith('/essay.html')),
+          essayScript: urls.some((u) => u.endsWith('/js/essay.js')),
+          essayEntry: urls.some((u) => u.endsWith('/js/essay-entry.js'))
         };
       })()`);
     } catch (e) {
       swState = { error: String(e.message || e) };
     }
-    c.ok(swState && swState.name === EXPECTED_CACHE && swState.page && swState.script, `SW ${EXPECTED_CACHE} кэширует practice.html и js/practice.js`, swState);
+    c.ok(swState && swState.name === EXPECTED_CACHE && swState.page && swState.script
+      && swState.essayPage && swState.essayScript && swState.essayEntry,
+      `SW ${EXPECTED_CACHE} кэширует практикум и эссе`, swState);
 
     // Фильтр уровней: чип «Анализ» оставляет только задания этого уровня
     await cdp.eval(`document.querySelector('[data-practice-level="analyze"]').click()`);
@@ -1626,7 +1837,7 @@ const scenarios = {
     })()`);
   },
 
-  // Сквозной аудит интерфейса: 12 страниц × 3 ширины (390 / 768 / 1440).
+  // Сквозной аудит интерфейса: 13 страниц × 3 ширины (390 / 768 / 1440).
   // Жёсткие проверки — только инварианты: переполнение, консоль и CSP, статика,
   // появление данных, наезд кнопок внизу, печать, клавиатура. Всё остальное
   // (кегль, цели нажатия, обрезка, CLS, мета, баннер согласия) — в .audit/ui-audit.json.
@@ -1804,7 +2015,8 @@ const scenarios = {
       ['privacy.html', null],
       ['offline.html', null],
       ['404.html', null],
-      ['survey.html', 'document.getElementById("survey-app") && document.getElementById("survey-app").innerText.trim().length > 30']
+      ['survey.html', 'document.getElementById("survey-app") && document.getElementById("survey-app").innerText.trim().length > 30'],
+      ['essay.html', 'document.getElementById("essay-app") && document.getElementById("essay-app").innerText.trim().length > 20']
     ];
     const VIEWPORTS = [[390, 844, true], [768, 1024, true], [1440, 900, false]];
 
@@ -1844,7 +2056,7 @@ const scenarios = {
     };
     // scrollWidth сравнивается с clientWidth: полоса прокрутки (≈15 px) в innerWidth
     // даёт отрицательную разницу на ПК — это норма, ловим только реальный выход вправо.
-    check((r) => r.overflow > 1, 'аудит: нет горизонтального переполнения на 12 страницах × 3 ширинах',
+    check((r) => r.overflow > 1, 'аудит: нет горизонтального переполнения на 13 страницах × 3 ширинах',
       (r) => ({ p: r.page, w: r.w, over: r.overflow, wide: r.wide.slice(0, 2) }));
     check((r) => r.console.length, 'аудит: консоль без ошибок и нарушений CSP',
       (r) => ({ p: r.page, w: r.w, err: r.console.slice(0, 3) }));

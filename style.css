@@ -254,6 +254,61 @@ button:hover {
     box-shadow: 0 10px 20px rgba(49, 130, 206, 0.15);
 }
 
+/* Ссылка на эссе на главной: показывается только при открытом окне эссе */
+.essay-entry {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: calc(100% - 40px);
+    max-width: 960px;
+    margin: 20px auto 0;
+    padding: 20px 24px;
+    box-sizing: border-box;
+    background: #ebf8ff;
+    border: 2px solid #90cdf4;
+    border-radius: 16px;
+    color: #1a365d;
+    text-align: left;
+    text-decoration: none;
+}
+
+.essay-entry[hidden] {
+    display: none;
+}
+
+.essay-entry:hover {
+    border-color: #2b6cb0;
+    box-shadow: 0 10px 20px rgba(49, 130, 206, 0.1);
+}
+
+.essay-entry:focus-visible {
+    outline: 3px solid #3182ce;
+    outline-offset: 3px;
+}
+
+.essay-entry__icon {
+    flex: 0 0 auto;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.essay-entry__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.essay-entry__title {
+    font-size: 18px;
+}
+
+.essay-entry__desc {
+    color: #4a5568;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 .menu-item .update-date {
     margin-top: auto;
     padding-top: 15px;

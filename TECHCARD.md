@@ -53,6 +53,8 @@ js/
   tracker.js            журнал событий (event_id, батчи, sendBeacon)
   survey-data.js        пункты ШАМ и ССПМ
   survey.js             страница опроса
+  essay.js              эссе: окно, 4 вопроса, валидация, RPC submit_essay
+  essay-entry.js        ссылка на эссе на главной (если окно открыто)
   practice.js           практикум: список, фильтры, оба потока, прогресс
   client-log.js         журнал ошибок и диагностика опроса
   vendor/               supabase-js 2.43.4, DOMPurify 3.0.11, manifest.json (sha256)
@@ -80,10 +82,10 @@ js/
 | `instrument_responses` | ответы ШАМ и ССПМ | `user_key`, `instrument`, `answers`, `scales`, `duration_ms` |
 | `events` | цифровой след | `user_key`, `session_id`, `page`, `event`, `ts`, `dwell_ms`, `scroll_pct`, `event_id`, `meta` |
 | `study_groups` / `deadlines` | группы и даты сессии | `course`, `group_code`, `discipline_id`, `kind`, `due_at` |
-| `practice_tasks` | 4 задания практикума | `slug`, `level`, `kind`, `criteria`, `options`, `model_answer`, `active` |
+| `practice_tasks` | 56 заданий практикума | `slug`, `level`, `kind`, `criteria`, `options`, `model_answer`, `active` |
 | `practice_attempts` | попытки (только RPC) | `user_key`, `task_id`, `answer`, `self_score`, `max_score`, `is_correct` |
 | `quiz_results` | результаты тестов (только RPC) | `user_key`, `discipline_id`, `score_obtained`, `total_questions`, `percentage` |
-| `session_essays` | эссе (интерфейс ещё не собран) | `user_key`, `motive_text`, `emotion_text`, `evaluation_text`, `regulation_text`, `word_count` |
+| `session_essays` | эссе (`essay.html`, `js/essay.js`, RPC `submit_essay`; одно на ключ) | `user_key`, `motive_text`, `emotion_text`, `evaluation_text`, `regulation_text`, `word_count` |
 
 Дисциплин — 33; материалы есть у 26 (карточки и тесты), билеты — у 15.
 
@@ -196,12 +198,12 @@ js/
 
 | Команда | Что проверяет | 14.12.2026 |
 |---|---|---|
-| `npm run check:ui` | headless Chrome: раскладка, закладки, поиск, опрос, офлайн, практикум, аудит страниц | **179/179**, 0 упавших |
+| `npm run check:ui` | headless Chrome: раскладка, закладки, поиск, опрос, эссе, офлайн, практикум, аудит страниц | **195/195**, 0 упавших |
 | `npm run test:metrics` | формулы `metrics.mjs` | **25/25** |
-| `node scripts/check-research.mjs` | RPC исследования и практикума | все PASS (45) |
+| `node scripts/check-research.mjs` | RPC исследования, эссе и практикума | все PASS (57) |
 | `node scripts/check-permissions.mjs` | права `anon` | **28/28** |
 | `node scripts/check-vendor.mjs` | sha256 vendor | совпадает |
-| `node scripts/practice-report.mjs` | задания и попытки | 4 задачи, 2 попытки |
+| `node scripts/practice-report.mjs` | задания и попытки | 56 задач, 2 попытки |
 
 Ручная проверка: 1440/1024/768/390 px без горизонтального скролла; Tab/Enter по плиткам;
 Esc и focus trap в модалке; 404 на несуществующий путь; Ctrl+P на `tickets.html`;
@@ -215,10 +217,10 @@ Esc и focus trap в модалке; 404 на несуществующий пу�
 - Нет unit/E2E в CI; `check:ui` запускается локально (`A-03`–`A-05`).
 - Нет админки, контент правится через Table Editor (`O-01`).
 - Из этапа 3 остались `U-10` (копирование ключа/QR) и `A-07` (закладки по id).
-- Из этапа 2 остались `R-07` (эссе), `R-08` (офлайн-очередь), `R-10` (админка
+- Из этапа 2 остались `R-08` (офлайн-очередь), `R-10` (админка
   исследователя), `R-12` (отзыв согласия).
 - `SUPABASE_PAT` в GitHub Secrets не обновлён — бэкап в Actions красный с 17.11.
-- Практикум: 4 задания на 1 дисциплину из 26; эссе-интерфейса нет.
+- Практикум закрыт (56 заданий по 15 дисциплинам); эссе-интерфейс собран 14.12, окно ещё не открыто.
 
 ---
 
@@ -229,7 +231,7 @@ Esc и focus trap в модалке; 404 на несуществующий пу�
 «Дисциплина» откатаны 21.11.2026, реестр дисциплин на пяти учебных страницах
 не внедрён. Новые UI-задачи `UI2-14`…`UI2-29` не планируются.
 
-- Главная: 8 плиток `.menu-item`, шапка «Психология образования», запросов к Supabase 0.
+- Главная: 8 плиток `.menu-item`, шапка «Психология образования»; без ключа запросов к Supabase 0, с ключом — `essay_state` для ссылки на эссе.
 - Мобильные: одна колонка, лимиты списков, плавающие кнопки.
 - Клавиатура и контраст — по пакету `U-01`–`U-09`.
 

@@ -1,7 +1,7 @@
 // Service Worker: офлайн-первый для статики и быстрый фолбек при медленной сети.
 // Важно: при каждом релизе меняйте CACHE_NAME — это и есть инвалидация кэша.
 
-const CACHE_NAME = 'psy-hub-v45';
+const CACHE_NAME = 'psy-hub-v46';
 
 // Пути относительные: работают и в корне домена, и в подпапке (GitHub Pages).
 const ASSETS = [
@@ -17,6 +17,7 @@ const ASSETS = [
   './offline.html',
   './privacy.html',
   './survey.html',
+  './essay.html',
   './style.css',
   './js/vendor/supabase.js',
   './js/vendor/dompurify.min.js',
@@ -37,6 +38,8 @@ const ASSETS = [
   './js/client-log.js',
   './js/survey-data.js',
   './js/survey.js',
+  './js/essay.js',
+  './js/essay-entry.js',
   './js/tracker.js'
 ];
 
