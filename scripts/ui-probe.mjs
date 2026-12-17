@@ -1385,6 +1385,28 @@ const scenarios = {
     c.ok(/Решено\s+\d+\s+из\s+\d+/.test(list.progress), '1440: прогресс «Решено X из Y»', list.progress);
     c.ok(list.overflow <= 1, '1440: нет горизонтального переполнения', list.overflow);
 
+    // Шапка практикума: те же кнопки, что и на остальных страницах
+    const headButtons = await cdp.eval(`(() => {
+      const pick = (el) => {
+        if (!el) return null;
+        const s = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return { text: (el.innerText || '').replace(/\\s+/g, ' ').trim(), bg: s.backgroundColor, radius: s.borderRadius, height: Math.round(r.height) };
+      };
+      const back = document.querySelector('.page-head__back');
+      return {
+        capsule: Boolean(back && back.classList.contains('capsule-back-btn')),
+        back: pick(back),
+        auth: pick(document.getElementById('btn-open-auth-modal'))
+      };
+    })()`);
+    c.ok(headButtons.capsule && headButtons.back && headButtons.back.text === 'Главное меню'
+      && headButtons.back.bg === 'rgb(43, 108, 176)' && headButtons.back.radius === '20px' && headButtons.back.height >= 44,
+      '1440: «Главное меню» в практикуме — общая синяя кнопка-капсула', headButtons);
+    c.ok(headButtons.auth && headButtons.auth.text === '🔑 Войти / Создать ID'
+      && headButtons.auth.bg === 'rgb(43, 108, 176)' && headButtons.auth.radius === '20px' && headButtons.auth.height >= 44,
+      '1440: вход по ID в практикуме — как на главной, без дубля «ID»', headButtons);
+
     // Service Worker: страница и модуль практикума лежат в кэше текущей версии
     let swState = null;
     try {
@@ -1671,6 +1693,14 @@ const scenarios = {
     c.ok(mobile.over <= 1, '390: нет горизонтального переполнения', mobile);
     c.ok(mobile.summary && mobile.summary.right <= 391 && mobile.summary.left >= -1, '390: панель фильтров не вылезает', mobile.summary);
     c.ok(mobile.wide.length === 0, '390: элементы практикума не выходят за экран', mobile.wide);
+    const mobileButtons = await cdp.eval(`(() => {
+      const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), height: Math.round(r.height) }; };
+      return { back: rect(document.querySelector('.page-head__back')), auth: rect(document.getElementById('btn-open-auth-modal')) };
+    })()`);
+    c.ok(mobileButtons.back && mobileButtons.auth
+      && mobileButtons.back.left >= -1 && mobileButtons.back.right <= 391 && mobileButtons.back.height >= 44
+      && mobileButtons.auth.left >= -1 && mobileButtons.auth.right <= 391 && mobileButtons.auth.height >= 44,
+      '390: кнопки шапки практикума целиком в экране и не ниже 44 px', mobileButtons);
 
     await cdp.eval(`document.querySelector('[data-practice-open-task]').click()`);
     await waitFor(cdp, '(() => { const v = document.querySelector("[data-practice-task-view]"); return v && !v.hidden; })()', 8000);

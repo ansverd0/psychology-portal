@@ -9,23 +9,23 @@
     <link rel="preconnect" href="https://lrjszannmammzzqotaro.supabase.co" crossorigin>
     <link rel="canonical" href="https://ansverd0.github.io/psychology-portal/">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <title>Интерактивная образовательная платформа для студентов-психологов</title>
+    <title>База знаний психолога — учебный портал для студентов-психологов</title>
     <!-- Надежное незаблокированное подключение клиента базы данных -->
 <script src="js/vendor/supabase.js"></script>
 
     <link rel="stylesheet" href="style.css">
     
     <!-- Мета-теги для правильного отображения ссылки в Telegram и соцсетях -->
-    <meta property="og:title" content="Психология образования — учебный портал">
+    <meta property="og:title" content="База знаний психолога — учебный портал">
     <meta property="og:description" content="Учебный портал для студентов-психологов: экзаменационные билеты с конспектами, тренажёр терминов, тесты, разделы психологии, литература и новости.">
     <meta property="og:url" content="https://ansverd0.github.io/psychology-portal/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="Психология образования">
+    <meta property="og:site_name" content="База знаний психолога">
     <meta property="og:image" content="https://ansverd0.github.io/psychology-portal/assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Психология образования — учебный портал">
+    <meta property="og:image:alt" content="База знаний психолога — учебный портал">
     <meta name="twitter:card" content="summary_large_image">
     <script src="js/analytics.js" defer></script>
     <script src="js/vitals.js" defer></script>
@@ -36,7 +36,7 @@
     <!-- ВЕРХНЯЯ СИСТЕМНАЯ ПАНЕЛЬ ПЛАТФОРМЫ -->
     <header style="max-width: 1200px; width: 100%; margin: 30px auto 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; font-family: system-ui, sans-serif; box-sizing: border-box;">
         <!-- Левая часть: заголовок поднят наверх -->
-        <h1 style="color: #1a365d; font-size: 32px; margin: 0; font-weight: 800; letter-spacing: -0.5px;">Психология образования</h1>
+        <h1 style="color: #1a365d; font-size: 32px; margin: 0; font-weight: 800; letter-spacing: -0.5px;">База знаний психолога</h1>
         
         <!-- Правая часть: только чистый зеленый закругленный элемент ID -->
         <div id="platform-user-widget">
@@ -45,7 +45,7 @@
                 <button type="button" id="btn-logout" class="auth-widget__logout">Выйти</button>
             </div>
             <div id="auth-status-guest" style="display: block;">
-                <button id="btn-open-auth-modal" style="background: #2b6cb0; color: white; border: none; padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s;">🔑 Войти / Создать ID</button>
+                <button id="btn-open-auth-modal" class="auth-cta" type="button">🔑 Войти / Создать ID</button>
             </div>
         </div>
     </header>
@@ -60,14 +60,14 @@
     <!-- СЕТКА ИНСТРУМЕНТОВ -->
     <div class="menu-grid">
     <!-- Блок 1: Что нового? -->
-    <a class="menu-item news-module" href="news.html">
+    <a class="menu-item news-module" href="news.html" data-news-link>
         <div style="display: flex; align-items: center; gap: 10px;">
             <span class="icon" style="margin: 0;">🔔</span>
             <h2>Что нового?</h2>
             <span class="badge new">Обновление</span>
         </div>
-        <p>Последние изменения на платформе. Кликните, чтобы прочитать патчноут.</p>
-        <div class="update-date">Дата обновления: <strong>01.12.2026</strong></div>
+        <p>Новое название, практикум на 56 заданий и кнопки в едином стиле — читайте свежий патчноут.</p>
+        <div class="update-date">Дата обновления: <strong data-news-date>18.12.2026</strong></div>
     </a>
 
     <!-- Блок 2: Экзаменационные билеты -->
@@ -120,7 +120,6 @@
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
             <span class="icon" style="margin: 0;">🧩</span>
             <h2>Практикум</h2>
-            <span class="badge new">Новое</span>
         </div>
         <p>Задания на применение, анализ и оценку — с критериями и эталоном.</p>
     </a>
@@ -185,7 +184,7 @@
             <div class="site-footer__brand">
                 <span class="site-footer__logo" aria-hidden="true">🧠</span>
                 <div>
-                    <p class="site-footer__brand-title">Психология образования</p>
+                    <p class="site-footer__brand-title">База знаний психолога</p>
                     <p class="site-footer__brand-text">Учебный портал для студентов-психологов</p>
                 </div>
             </div>
@@ -218,7 +217,7 @@
             </div>
         </div>
         <div class="site-footer__bottom">
-            <span class="site-footer__copy">© 2026 Психология образования</span>
+            <span class="site-footer__copy">© 2026 База знаний психолога</span>
             <nav class="site-footer__nav" aria-label="Навигация в подвале">
                 <a href="index.html">Главное меню</a>
                 <a href="privacy.html">Политика данных</a>

@@ -2627,6 +2627,31 @@ textarea:focus-visible,
 
 .consent-error[hidden] { display: none; }
 
+/* --- Кнопка входа по ID: общий вид на главной и в практикуме --- */
+.auth-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 20px;
+    background: #2b6cb0;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.auth-cta:hover {
+    background: #2c5282;
+}
+
 /* --- Виджет профиля: ID + выход (UI-13) --- */
 .auth-widget {
     display: flex;
@@ -3911,30 +3936,10 @@ textarea:focus-visible,
 
 .page-head__back {
     flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--s-1);
-    min-width: var(--tap);
-    min-height: var(--tap);
-    margin-left: calc(var(--s-2) * -1);
-    padding: 0 var(--s-2);
-    border-radius: var(--r-md);
-    color: var(--accent);
-    font-size: var(--fs-13);
-    font-weight: 600;
-    text-decoration: none;
+    /* Оформление — от общей кнопки-капсулы .capsule-back-btn; здесь только
+       убираем её нижний отступ, чтобы она стояла в строке с заголовком. */
+    margin-bottom: 0;
     box-sizing: border-box;
-}
-
-.page-head__back:hover {
-    background: var(--accent-soft);
-    color: var(--accent-hover);
-}
-
-.page-head__back-arrow {
-    font-size: var(--fs-18);
-    line-height: 1;
 }
 
 .page-head__title {
@@ -3966,11 +3971,6 @@ textarea:focus-visible,
 }
 
 @media screen and (max-width: 480px) {
-    .page-head__back-text {
-        /* На узком экране остаётся стрелка 44×44, текст — в aria-label */
-        display: none;
-    }
-
     .page-head__title {
         font-size: var(--fs-20);
     }
