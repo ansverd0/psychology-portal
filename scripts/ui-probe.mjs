@@ -1406,6 +1406,25 @@ const scenarios = {
     c.ok(headButtons.auth && headButtons.auth.text === '🔑 Войти / Создать ID'
       && headButtons.auth.bg === 'rgb(43, 108, 176)' && headButtons.auth.radius === '20px' && headButtons.auth.height >= 44,
       '1440: вход по ID в практикуме — как на главной, без дубля «ID»', headButtons);
+    const headLayout = await cdp.eval(`(() => {
+      const rect = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), center: Math.round((r.left + r.right) / 2) }; };
+      const skip = rect('.skip-link');
+      return {
+        align: getComputedStyle(document.querySelector('.page-head')).textAlign,
+        vwCenter: Math.round(document.documentElement.clientWidth / 2),
+        actions: rect('.page-head__top'),
+        title: rect('.page-head__title'),
+        caption: rect('.page-head__caption'),
+        skipBottom: skip.bottom
+      };
+    })()`);
+    c.ok(headLayout.align === 'center'
+      && Math.abs(headLayout.actions.center - headLayout.vwCenter) <= 2
+      && Math.abs(headLayout.title.center - headLayout.vwCenter) <= 2
+      && Math.abs(headLayout.caption.center - headLayout.vwCenter) <= 2
+      && headLayout.title.top >= headLayout.actions.bottom - 1,
+      '1440: шапка практикума по центру — кнопки, заголовок и описание, как на билетах', headLayout);
+    c.ok(headLayout.skipBottom <= 0, '1440: скрытая ссылка «К содержанию» не выглядывает из-за верхнего края', headLayout);
 
     // Service Worker: страница и модуль практикума лежат в кэше текущей версии
     let swState = null;

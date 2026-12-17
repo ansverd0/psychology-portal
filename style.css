@@ -3914,16 +3914,16 @@ textarea:focus-visible,
 }
 
 /* ==========================================================================
-   ШАПКА СТРАНИЦЫ: один компонент на все страницы (UI2-02)
-   Лозунг h2 удалён, шапка выровнена по левому краю, высота ≤ 120 px на 390.
+   ШАПКА СТРАНИЦЫ: как на «Экзаменационных билетах» — кнопки по центру
+   сверху, под ними крупный заголовок и описание тоже по центру.
    ========================================================================== */
 .page-head {
     width: 100%;
     max-width: var(--container);
-    margin: 0 auto var(--s-6);
+    margin: 0 auto var(--s-7);
     padding: var(--s-1) 0 0;
     box-sizing: border-box;
-    text-align: left;
+    text-align: center;
 }
 
 .page-head__top,
@@ -3934,45 +3934,81 @@ textarea:focus-visible,
     flex-wrap: wrap;
 }
 
+/* Верхний ряд шапки: обе кнопки в одной строке по центру. */
+.page-head__top {
+    justify-content: center;
+    margin-bottom: var(--s-5);
+}
+
 .page-head__back {
     flex: 0 0 auto;
     /* Оформление — от общей кнопки-капсулы .capsule-back-btn; здесь только
-       убираем её нижний отступ, чтобы она стояла в строке с заголовком. */
+       убираем её нижний отступ: расстояние до заголовка задаёт ряд кнопок. */
     margin-bottom: 0;
     box-sizing: border-box;
 }
 
 .page-head__title {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin: var(--s-1) 0 0;
+    margin: 0 0 var(--s-2);
     color: var(--ink-heading);
-    font-size: var(--fs-24);
+    font-size: var(--fs-32);
     font-weight: 700;
     line-height: var(--lh-heading);
+    letter-spacing: -0.3px;
 }
 
 .page-head__caption {
-    margin: 0;
-    max-width: var(--measure);
+    margin: 0 auto;
+    max-width: 720px;
     color: var(--ink-2);
-    font-size: var(--fs-14);
+    font-size: var(--fs-16);
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
-/* Вход по ID в строке заголовка: шапка не растёт, кнопка не занимает
-   первый экран (UI2-09, H4) */
 .page-head__widget {
     display: flex;
     align-items: center;
     flex: 0 0 auto;
-    margin-left: auto;
+    margin-left: 0;
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 768px) {
+    .page-head {
+        margin-bottom: var(--s-5);
+    }
+
+    .page-head__top {
+        gap: var(--s-2);
+        margin-bottom: var(--s-3);
+    }
+
+    /* На телефоне общий виджет растягивается на строку ради главной;
+       в центрированной шапке практикума кнопка должна стоять рядом с меню. */
+    .page-head #platform-user-widget {
+        width: auto;
+    }
+
     .page-head__title {
-        font-size: var(--fs-20);
+        margin-bottom: var(--s-1);
+        font-size: var(--fs-24);
+    }
+
+    .page-head__caption {
+        font-size: var(--fs-14);
+        line-height: 1.45;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .page-head .capsule-back-btn {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .page-head .auth-cta {
+        padding-left: 16px;
+        padding-right: 16px;
     }
 }
 
@@ -5258,6 +5294,9 @@ textarea:focus-visible,
     align-items: center;
     min-height: var(--tap);
     padding: 12px 20px;
+    /* Высота вместе с отступами должна умещаться в отрицательный top=-64px,
+       иначе синяя полоска «К содержанию» выглядывает из-за верхнего края. */
+    box-sizing: border-box;
     border-radius: var(--r-md);
     background: var(--accent);
     color: #ffffff;
